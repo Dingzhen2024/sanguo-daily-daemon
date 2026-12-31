@@ -1,0 +1,21 @@
+{
+  "max_runtime_s": 1500,
+  "max_clicks": 400,
+  "max_consecutive_failures": 3,
+  "max_frame_age_ms": 400,
+  "client_size_tolerance_px": 4,
+  "enable_copper_spend": true,
+  "min_click_interval_s": 0.5,
+  "category_min_interval_s": {
+    "ad_close": 0.4,
+    "popup_dismiss": 0.35,
+    "hotkey": 0.5
+  },
+  "state_hold_timeout_s": 90.0,
+  "external_input_idle_required_s": 5.0,
+  "yuanbao_allowed_decrease": 0,
+  "copper_spend_daily_cap": 2000,
+  "throttle_sleep": false,
+  "evidence_max_mb": 150,
+  "evidence_keep_hours": 24
+}

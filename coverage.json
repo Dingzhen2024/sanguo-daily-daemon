@@ -1,0 +1,179 @@
+{
+  "version": "1.0",
+  "generated": "2026-12-27",
+  "notes": "离线保守口径：只有离线测试中有可靠正样本且 precision>=0.90、recall 合理（或人工目检确认且负样本不混淆）才标 supported:true；其余一律 false。运行时若关键模板未命中/未达白名单，对应节点 0 点击跳过；危险/未知上下文不放行业务目标。弱标签噪声较大，页面分类结论仅供参考。",
+  "nodes": {
+    "ad_close": {
+      "supported": true,
+      "precision": 1.0,
+      "recall": 1.0,
+      "pos_samples": 81,
+      "neg_samples": 50,
+      "reason": "关闭广告模板在 131 帧独立回测中 TP=81/FP=0/FN=0/TN=50，precision/recall/accuracy 均 1.0，分数分界干净（正样本 0.90-1.01，负样本 0.00-0.40），可放行。",
+      "evidence_montage": "tests/artifacts/montage_close_ad.png"
+    },
+    "popups": {
+      "supported": true,
+      "precision": null,
+      "recall": null,
+      "pos_samples": 2,
+      "neg_samples": 0,
+      "reason": "important_notice verified on real Session8 client-only canonical (notice_title_text>=0.85 + popup_close_x relative match>=0.80, X center from live match); reward_popup threshold 0.80 + safe blank point; other unknown popups hold 0-click.",
+      "evidence_montage": "tests/artifacts/montage_nodes.png",
+      "supported_kinds": [
+        "important_notice",
+        "reward_popup"
+      ]
+    },
+    "yuanbao_read": {
+      "supported": true,
+      "precision": null,
+      "recall": 0.2626,
+      "pos_samples": 99,
+      "neg_samples": 3,
+      "reason": "真机三帧(含探针基准帧)全部读出5403(score 0.8797-0.8812)；内部自动to_canonical；LOO 32/99接受率32.32%且0误读；判据在原两档上增加(0.86<=score且margin>=0.03)档，仅作起始/结束读数与余额保护参考，不作为点击业务节点",
+      "evidence_montage": "tests/artifacts/yuanbao_montage.png",
+      "accept_rate": 0.3232,
+      "loo_misreads": 0
+    },
+    "daily_claim": {
+      "supported": false,
+      "precision": null,
+      "recall": null,
+      "pos_samples": 0,
+      "neg_samples": 0,
+      "reason": "未提取到稳定的可领「领奖」按钮模板（点亮/灰色不可领未区分），正样本不足，离线未验证 precision>=0.90。",
+      "evidence_montage": ""
+    },
+    "active_chest": {
+      "supported": false,
+      "precision": null,
+      "recall": null,
+      "pos_samples": 0,
+      "neg_samples": 0,
+      "reason": "活跃宝箱 20/40/60/80/100 模板与高亮框/当前活跃值校验缺失，无可靠正样本，不能只看灰箱子放行。",
+      "evidence_montage": ""
+    },
+    "yuanbao_tree": {
+      "supported": false,
+      "precision": null,
+      "recall": null,
+      "pos_samples": 0,
+      "neg_samples": 0,
+      "reason": "元宝树成熟「收获」「浇水」「领取奖励」按钮模板目检不可靠；浇水是否消耗元宝、剩余免费次数未在截图中确认，按保守口径不放行。",
+      "evidence_montage": ""
+    },
+    "draw_lot": {
+      "supported": false,
+      "precision": null,
+      "recall": null,
+      "pos_samples": 0,
+      "neg_samples": 0,
+      "reason": "抽签入口/抽签按钮模板缺失，未在离线样本上验证上下文与误报。",
+      "evidence_montage": ""
+    },
+    "seven_day_gift": {
+      "supported": false,
+      "precision": null,
+      "recall": null,
+      "pos_samples": 0,
+      "neg_samples": 0,
+      "reason": "七日礼 tab 与领取按钮模板缺失，未离线验证。",
+      "evidence_montage": ""
+    },
+    "market_free": {
+      "supported": false,
+      "precision": null,
+      "recall": null,
+      "pos_samples": 0,
+      "neg_samples": 0,
+      "reason": "集市免费礼包卡片/「免费」「0元宝」按钮模板未提取；价格与附近 >0 元宝价格校验未做，存在付费误点风险。",
+      "evidence_montage": ""
+    },
+    "clan_drum": {
+      "supported": false,
+      "precision": null,
+      "recall": null,
+      "pos_samples": 1,
+      "neg_samples": 0,
+      "reason": "擂鼓按钮截图中未见附近铜币/元宝价格标签，免费次数（每日 10 次）未在样本中完全确认；按保守口径暂不自动擂鼓。",
+      "evidence_montage": ""
+    },
+    "friend_social": {
+      "supported": false,
+      "precision": null,
+      "recall": null,
+      "pos_samples": 0,
+      "neg_samples": 0,
+      "reason": "好友入口、游戏好友分页、一键赠送友情、点赞等模板不可靠，未在离线样本上验证 precision/误报。",
+      "evidence_montage": ""
+    },
+    "world_friend_req": {
+      "supported": false,
+      "precision": null,
+      "recall": null,
+      "pos_samples": 0,
+      "neg_samples": 0,
+      "reason": "世界列表首位头像/资料卡「加好友」按钮模板缺失；世界聊天输入/发送区属拦截上下文，只点列表入口不点发送区。",
+      "evidence_montage": ""
+    },
+    "taoyuan": {
+      "supported": false,
+      "precision": null,
+      "recall": null,
+      "pos_samples": 0,
+      "neg_samples": 0,
+      "reason": "桃源场景存在出售对话框（卖产物风险），未识别出可安全点击的免费点；默认 0 点击跳过。",
+      "evidence_montage": ""
+    },
+    "welfare_free": {
+      "supported": false,
+      "precision": null,
+      "recall": null,
+      "pos_samples": 0,
+      "neg_samples": 0,
+      "reason": "福利/免费礼包入口与领取模板缺失，未离线验证。",
+      "evidence_montage": ""
+    },
+    "return_seven": {
+      "supported": false,
+      "precision": null,
+      "recall": null,
+      "pos_samples": 0,
+      "neg_samples": 0,
+      "reason": "回归七日/回归礼包模板缺失，且需区分付费回归礼包，当前不自动处理。",
+      "evidence_montage": ""
+    },
+    "battle_pass_copper": {
+      "supported": false,
+      "precision": null,
+      "recall": null,
+      "pos_samples": 0,
+      "neg_samples": 0,
+      "reason": "战令铜币领取区域与金令/天子令等付费包未做可靠区分，付费上下文风险，当前不自动点击战令页。",
+      "evidence_montage": ""
+    },
+    "final_daily_claim": {
+      "supported": false,
+      "precision": null,
+      "recall": null,
+      "pos_samples": 0,
+      "neg_samples": 0,
+      "reason": "收尾每日领奖依赖前面节点与奖励弹层确认，无独立可验证模板；增量元宝需回读余额差值，读不出只记 other_rewards 不编造数字。",
+      "evidence_montage": ""
+    }
+  },
+  "targets": {
+    "exit_power": {
+      "supported": false,
+      "reason": "右上电源按钮单样本模板，匹配范围偏宽；已限制仅在已确认安全的大厅/功能 tab 上下文放行，危险/未知状态抑制。急停退出钮不计入危险页可点击业务目标。",
+      "pos_samples": 1,
+      "neg_samples": 0
+    },
+    "danger_templates": {
+      "supported": false,
+      "reason": "危险页模板召回 0.77、安全帧误报率 0.65（弱样本+弱标签），含 vip/战令付费/匹配/购买对话框/世界聊天等；离线未达放行标准。未识别或可疑页面走 0 点击跳过或急停保护。",
+      "evidence_montage": "tests/artifacts/montage_danger.png"
+    }
+  }
+}

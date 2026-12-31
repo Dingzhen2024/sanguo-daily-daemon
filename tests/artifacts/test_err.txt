@@ -1,0 +1,16 @@
+﻿python.exe : test_bare_x_reject (tests.test_vision_offline.TestVisionOffline.test_bare_x_reject) ... ok
+所在位置 行:1 字符: 22
++ ... guo_daemon; & ".venv\Scripts\python.exe" -B -m unittest tests.test_vi ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_bare_x_rej..._reject) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_gate1_close_ad (tests.test_vision_offline.TestVisionOffline.test_gate1_close_ad) ... ok
+test_gate2_yuanbao (tests.test_vision_offline.TestVisionOffline.test_gate2_yuanbao) ... ok
+test_gate3_danger (tests.test_vision_offline.TestVisionOffline.test_gate3_danger) ... ok
+test_gate5_page (tests.test_vision_offline.TestVisionOffline.test_gate5_page) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 77.177s
+
+OK

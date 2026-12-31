@@ -1,0 +1,4558 @@
+{
+  "bare_x": {
+    "popup_none": true,
+    "unsafe_target_count": 0,
+    "state": "reward_popup",
+    "targets": []
+  },
+  "gate1_close_ad": {
+    "n": 131,
+    "missing": 0,
+    "TP": 81,
+    "FP": 0,
+    "FN": 0,
+    "TN": 50,
+    "precision": 1.0,
+    "recall": 1.0,
+    "accuracy": 1.0,
+    "independent_visual_gt_crosscheck": {
+      "method": "Manual visual inspection of 9 close_ad contact sheets by Organizer (81 button-positive indices, 50 negative indices) vs predicted positive set",
+      "visual_pos_count": 81,
+      "visual_neg_count": 50,
+      "index_mismatches": 0,
+      "matched_exactly": true,
+      "hard_negative_note": "Among the 50 TN frames, many are Windows desktop/QQ frames rather than in-game non-ad screens; easy negatives noted honestly."
+    },
+    "score_min": 0.1408,
+    "score_max": 0.9997,
+    "score_mean": 0.7023,
+    "score_histogram": {
+      "0.00-0.30": 46,
+      "0.30-0.40": 4,
+      "0.40-0.50": 0,
+      "0.50-0.60": 0,
+      "0.60-0.70": 0,
+      "0.70-0.75": 0,
+      "0.75-0.80": 0,
+      "0.80-0.85": 0,
+      "0.85-0.90": 0,
+      "0.90-1.01": 81
+    },
+    "rows": [
+      {
+        "file": "d1222_04_lobby.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.1476,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_05_lobby2.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.307,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_07_lobby.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.1423,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_08_richang.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.1629,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_09_richang2.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2126,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_106_lobby4.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.1807,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_108_back_lobby.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.1423,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_10_tree.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2957,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_116_lobby5.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2571,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_117_lobby6.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.1423,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_11_harvest.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.3446,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_12_harvest2.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2971,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_13_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9863,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_15_tree_after.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2957,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_16_water.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9848,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_17_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9849,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_18_after_water.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2581,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_19_water_effect.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.3493,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_24_qian_ad1.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9909,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_25_qian_ad1b.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9908,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_27_draw0_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9945,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_27_draw1_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9908,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_27_draw2_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9945,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_27_draw3_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9968,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_28_daily.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2126,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_30_daily2.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2126,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_34_daily3.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2126,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_36_daily4.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2126,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_48_daily5.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2126,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_50_ad20.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.992,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_50_ad20b.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9918,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_59_team.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2003,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_60_drum1.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2003,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_61_drum6.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2003,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_62_drum10.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2003,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_63_teamlike.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2003,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_64_members.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2895,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_65_card.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2895,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_65b_card.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2895,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_68_card_after.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2895,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_69_team_main.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2895,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_70_drum_tab.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2003,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_71_team_act.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2003,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_72_team_act.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2895,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_74_lobby.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2003,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_75_lobby.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.1423,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_77_harvest.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.3508,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_81_lobby2.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.1408,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_82_daily6.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2163,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_84_daily7.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2163,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_86_daily8.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2163,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_88_ad40.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9954,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_88_ad40b.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9954,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_90_daily9.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2163,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_91_team2.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2003,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_92_drum11.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2003,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_93_drum12.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.1721,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_94_lobby3.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.1423,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_95_daily10.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2163,
+        "tag": "TN"
+      },
+      {
+        "file": "d1222_c0_ad1.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9863,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_c0_ad2.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.999,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_c1_ad1.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9959,
+        "tag": "TP"
+      },
+      {
+        "file": "d1222_c1_ad2.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9858,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_ad_box20.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.996,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_ad_gold1.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.994,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_ad_gold2.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9953,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_ad_gold3.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9953,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_ad_h6.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9947,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_ad_q1.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9802,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_ad_q2.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9876,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_ad_q3.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9949,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_ad_q4.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9949,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_ad_q5.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9949,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_ad_ri.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9957,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_ad_tree1.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9964,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_adh1.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9923,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_adh12.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9997,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_adh3.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9947,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_adh7.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9906,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_adw0.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9978,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_adw10.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9934,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_adw11.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2957,
+        "tag": "TN"
+      },
+      {
+        "file": "d1223_adw13.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.98,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_adw2.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9984,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_adw4.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9947,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_adw5.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9882,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_adw6.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2957,
+        "tag": "TN"
+      },
+      {
+        "file": "d1223_adw8.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9882,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_adw9.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9882,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_gold_ad1.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.994,
+        "tag": "TP"
+      },
+      {
+        "file": "d1223_tree_after1.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2957,
+        "tag": "TN"
+      },
+      {
+        "file": "d1224_adw.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9972,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_h2_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.998,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_h3_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9972,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_h4_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.998,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_h5_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.998,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_h6_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9977,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_q1_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9965,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_q2_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.995,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_q3_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.996,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_q4_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9975,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_q5_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.996,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_w2_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9962,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_w3_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9909,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_w4_ad.png",
+        "gt": false,
+        "pred": false,
+        "score": 0.2284,
+        "tag": "TN"
+      },
+      {
+        "file": "d1224_w5_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9969,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_w6_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9969,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_w7_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9969,
+        "tag": "TP"
+      },
+      {
+        "file": "d1224_w8_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9955,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_h1_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9956,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_h2_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9905,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_h3_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9905,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_h4_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.998,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_h5_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.998,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_h6_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.998,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_w10_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9969,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_w1_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9942,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_w2_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9958,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_w3_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9884,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_w4_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9969,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_w5_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9969,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_w6_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9969,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_w7_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9969,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_w8_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9969,
+        "tag": "TP"
+      },
+      {
+        "file": "d1225_w9_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.998,
+        "tag": "TP"
+      },
+      {
+        "file": "d1226_ad20.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9856,
+        "tag": "TP"
+      },
+      {
+        "file": "d1226_ad40.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9987,
+        "tag": "TP"
+      },
+      {
+        "file": "d1226_ad60.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9991,
+        "tag": "TP"
+      },
+      {
+        "file": "d1227_h1_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9899,
+        "tag": "TP"
+      },
+      {
+        "file": "d1227_w1_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.9981,
+        "tag": "TP"
+      },
+      {
+        "file": "d1227_w2_ad.png",
+        "gt": true,
+        "pred": true,
+        "score": 0.998,
+        "tag": "TP"
+      }
+    ]
+  },
+  "gate2_yuanbao": {
+    "loo": {
+      "n_readable": 99,
+      "n_correct": 32,
+      "n_misread": 0,
+      "n_reject_readable": 67,
+      "n_negatives": 3,
+      "n_neg_reject": 3,
+      "n_neg_wrong": 0,
+      "readable_accuracy": 0.3232,
+      "accept_rate": 0.3232,
+      "precision_on_accepted": 1.0,
+      "negative_reject_rate": 1.0,
+      "misread_count": 0,
+      "details": [
+        {
+          "file": "d1220_after_water1.png",
+          "gt": "4465",
+          "pred": 4465,
+          "score": 0.943
+        },
+        {
+          "file": "d1220_after_water1b.png",
+          "gt": "4465",
+          "pred": 4465,
+          "score": 0.943
+        },
+        {
+          "file": "d1220_back_lobby.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.944
+        },
+        {
+          "file": "d1220_daily.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.947
+        },
+        {
+          "file": "d1220_daily2.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.945
+        },
+        {
+          "file": "d1220_daily3.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.948
+        },
+        {
+          "file": "d1220_daily4.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.964
+        },
+        {
+          "file": "d1220_draw1.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.963
+        },
+        {
+          "file": "d1220_draw2.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.946
+        },
+        {
+          "file": "d1220_draw3.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.964
+        },
+        {
+          "file": "d1220_final_lobby.png",
+          "gt": "4510",
+          "pred": null,
+          "score": 0.967
+        },
+        {
+          "file": "d1220_harvest1.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.947
+        },
+        {
+          "file": "d1220_harvest2.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.949
+        },
+        {
+          "file": "d1220_lobby.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.944
+        },
+        {
+          "file": "d1220_lobby2.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.961
+        },
+        {
+          "file": "d1220_lobby3.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.961
+        },
+        {
+          "file": "d1220_lobby4.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.961
+        },
+        {
+          "file": "d1220_market1.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.963
+        },
+        {
+          "file": "d1220_market2.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.0
+        },
+        {
+          "file": "d1220_market3.png",
+          "gt": "4489",
+          "pred": null,
+          "score": 0.965
+        },
+        {
+          "file": "d1220_now2.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.941
+        },
+        {
+          "file": "d1220_now3.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.964
+        },
+        {
+          "file": "d1220_now4.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.961
+        },
+        {
+          "file": "d1220_qiri1.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.964
+        },
+        {
+          "file": "d1220_qiri2.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.963
+        },
+        {
+          "file": "d1220_qiri3.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.964
+        },
+        {
+          "file": "d1220_task1.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.963
+        },
+        {
+          "file": "d1220_task1b.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.964
+        },
+        {
+          "file": "d1220_task2.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.966
+        },
+        {
+          "file": "d1220_task3.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.966
+        },
+        {
+          "file": "d1220_task3b.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.964
+        },
+        {
+          "file": "d1220_task4.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.964
+        },
+        {
+          "file": "d1220_task5.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.966
+        },
+        {
+          "file": "d1220_task6.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.964
+        },
+        {
+          "file": "d1220_task7.png",
+          "gt": "4510",
+          "pred": null,
+          "score": 0.963
+        },
+        {
+          "file": "d1220_tree1.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.947
+        },
+        {
+          "file": "d1220_tree_after1.png",
+          "gt": "4465",
+          "pred": 4465,
+          "score": 0.943
+        },
+        {
+          "file": "d1220_water1.png",
+          "gt": "4465",
+          "pred": 4465,
+          "score": 0.944
+        },
+        {
+          "file": "d1220_water1_end.png",
+          "gt": "4465",
+          "pred": 4465,
+          "score": 0.938
+        },
+        {
+          "file": "d1222_04_lobby.png",
+          "gt": "4862",
+          "pred": null,
+          "score": 0.92
+        },
+        {
+          "file": "d1222_05_lobby2.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.883
+        },
+        {
+          "file": "d1222_07_lobby.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.881
+        },
+        {
+          "file": "d1222_08_richang.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.883
+        },
+        {
+          "file": "d1222_09_richang2.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.883
+        },
+        {
+          "file": "d1222_108_back_lobby.png",
+          "gt": "4935",
+          "pred": 4935,
+          "score": 0.93
+        },
+        {
+          "file": "d1222_10_tree.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.884
+        },
+        {
+          "file": "d1222_110_jy_res.png",
+          "gt": "4935",
+          "pred": 4935,
+          "score": 0.934
+        },
+        {
+          "file": "d1222_112_reward_track.png",
+          "gt": "4935",
+          "pred": 4935,
+          "score": 0.93
+        },
+        {
+          "file": "d1222_116_lobby5.png",
+          "gt": "4935",
+          "pred": 4935,
+          "score": 0.93
+        },
+        {
+          "file": "d1222_117_lobby6.png",
+          "gt": "4935",
+          "pred": 4935,
+          "score": 0.93
+        },
+        {
+          "file": "d1222_11_harvest.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.882
+        },
+        {
+          "file": "d1222_12_harvest2.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.885
+        },
+        {
+          "file": "d1222_15_tree_after.png",
+          "gt": "4870",
+          "pred": null,
+          "score": 0.92
+        },
+        {
+          "file": "d1222_16_water.png",
+          "gt": "4870",
+          "pred": null,
+          "score": 0.897
+        },
+        {
+          "file": "d1222_18_after_water.png",
+          "gt": "4870",
+          "pred": null,
+          "score": 0.92
+        },
+        {
+          "file": "d1222_19_water_effect.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.92
+        },
+        {
+          "file": "d1222_23_qian.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.93
+        },
+        {
+          "file": "d1222_26_qian_result.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.935
+        },
+        {
+          "file": "d1222_27_draw0.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.922
+        },
+        {
+          "file": "d1222_27_draw0_res.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.935
+        },
+        {
+          "file": "d1222_27_draw1.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.922
+        },
+        {
+          "file": "d1222_27_draw1_res.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.935
+        },
+        {
+          "file": "d1222_27_draw2.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.922
+        },
+        {
+          "file": "d1222_27_draw2_res.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.935
+        },
+        {
+          "file": "d1222_27_draw3.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.922
+        },
+        {
+          "file": "d1222_27_draw3_res.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.935
+        },
+        {
+          "file": "d1222_28_daily.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.931
+        },
+        {
+          "file": "d1222_30_daily2.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.931
+        },
+        {
+          "file": "d1222_31_qiri.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.931
+        },
+        {
+          "file": "d1222_32_qiri_res.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.934
+        },
+        {
+          "file": "d1222_33_qiri_after.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.931
+        },
+        {
+          "file": "d1222_34_daily3.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.931
+        },
+        {
+          "file": "d1222_36_daily4.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.931
+        },
+        {
+          "file": "d1222_37_market.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.931
+        },
+        {
+          "file": "d1222_37b_market.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.931
+        },
+        {
+          "file": "d1222_38_market.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.931
+        },
+        {
+          "file": "d1222_39_freegift.png",
+          "gt": "4925",
+          "pred": null,
+          "score": 0.0
+        },
+        {
+          "file": "d1222_40_freegift_res.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.937
+        },
+        {
+          "file": "d1222_41_copper.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.931
+        },
+        {
+          "file": "d1222_42_dianjiang.png",
+          "gt": "4925",
+          "pred": null,
+          "score": 0.0
+        },
+        {
+          "file": "d1222_48_daily5.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.931
+        },
+        {
+          "file": "d1222_51_box20_res.png",
+          "gt": "4930",
+          "pred": null,
+          "score": 0.937
+        },
+        {
+          "file": "d1222_59_team.png",
+          "gt": "4930",
+          "pred": null,
+          "score": 0.93
+        },
+        {
+          "file": "d1222_60_drum1.png",
+          "gt": "4930",
+          "pred": null,
+          "score": 0.93
+        },
+        {
+          "file": "d1222_61_drum6.png",
+          "gt": "4930",
+          "pred": null,
+          "score": 0.93
+        },
+        {
+          "file": "d1222_62_drum10.png",
+          "gt": "4930",
+          "pred": null,
+          "score": 0.93
+        },
+        {
+          "file": "d1222_63_teamlike.png",
+          "gt": "4930",
+          "pred": null,
+          "score": 0.93
+        },
+        {
+          "file": "d1222_64_members.png",
+          "gt": "4930",
+          "pred": null,
+          "score": 0.931
+        },
+        {
+          "file": "crop_market2.png",
+          "gt": null,
+          "pred": null,
+          "score": 0.0
+        },
+        {
+          "file": "d1220_topbar_zoom.png",
+          "gt": null,
+          "pred": null,
+          "score": 0.0
+        },
+        {
+          "file": "d1220_now1.png",
+          "gt": null,
+          "pred": null,
+          "score": 0.0
+        },
+        {
+          "file": "d1222_75_lobby.png",
+          "gt": "4930",
+          "pred": null,
+          "score": 0.93
+        },
+        {
+          "file": "d1222_94_lobby3.png",
+          "gt": "4935",
+          "pred": 4935,
+          "score": 0.93
+        },
+        {
+          "file": "e1220_lobby2.png",
+          "gt": "4658",
+          "pred": null,
+          "score": 1.0
+        },
+        {
+          "file": "e1220_now.png",
+          "gt": "4528",
+          "pred": null,
+          "score": 1.0
+        },
+        {
+          "file": "e1220_now3.png",
+          "gt": "4528",
+          "pred": null,
+          "score": 1.0
+        },
+        {
+          "file": "e1220_now5.png",
+          "gt": "4528",
+          "pred": null,
+          "score": 1.0
+        },
+        {
+          "file": "e1221_lobby.png",
+          "gt": "4663",
+          "pred": null,
+          "score": 1.0
+        },
+        {
+          "file": "e1221_lobby3.png",
+          "gt": "4736",
+          "pred": null,
+          "score": 1.0
+        },
+        {
+          "file": "e1221_lobby5.png",
+          "gt": "4746",
+          "pred": null,
+          "score": 1.0
+        },
+        {
+          "file": "e1221_lobby7.png",
+          "gt": "4746",
+          "pred": null,
+          "score": 1.0
+        },
+        {
+          "file": "e1221_now2.png",
+          "gt": "4663",
+          "pred": null,
+          "score": 1.0
+        }
+      ]
+    },
+    "fixed_library": {
+      "n_readable": 99,
+      "n_correct": 34,
+      "n_misread": 39,
+      "n_reject_readable": 26,
+      "n_negatives": 3,
+      "n_neg_reject": 3,
+      "n_neg_wrong": 0,
+      "readable_accuracy": 0.3434,
+      "accept_rate": 0.3434,
+      "precision_on_accepted": 0.4658,
+      "negative_reject_rate": 1.0,
+      "misread_count": 39,
+      "details": [
+        {
+          "file": "d1220_after_water1.png",
+          "gt": "4465",
+          "pred": 4465,
+          "score": 0.9446
+        },
+        {
+          "file": "d1220_after_water1b.png",
+          "gt": "4465",
+          "pred": 4465,
+          "score": 0.9446
+        },
+        {
+          "file": "d1220_back_lobby.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.8699
+        },
+        {
+          "file": "d1220_daily.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.881
+        },
+        {
+          "file": "d1220_daily2.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.8731
+        },
+        {
+          "file": "d1220_daily3.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.8801
+        },
+        {
+          "file": "d1220_daily4.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8618
+        },
+        {
+          "file": "d1220_draw1.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8654
+        },
+        {
+          "file": "d1220_draw2.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8559
+        },
+        {
+          "file": "d1220_draw3.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8652
+        },
+        {
+          "file": "d1220_final_lobby.png",
+          "gt": "4510",
+          "pred": 4519,
+          "score": 0.8502
+        },
+        {
+          "file": "d1220_harvest1.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.8813
+        },
+        {
+          "file": "d1220_harvest2.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.882
+        },
+        {
+          "file": "d1220_lobby.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.8737
+        },
+        {
+          "file": "d1220_lobby2.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8623
+        },
+        {
+          "file": "d1220_lobby3.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8623
+        },
+        {
+          "file": "d1220_lobby4.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8623
+        },
+        {
+          "file": "d1220_market1.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8647
+        },
+        {
+          "file": "d1220_market2.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.259
+        },
+        {
+          "file": "d1220_market3.png",
+          "gt": "4489",
+          "pred": 4565,
+          "score": 0.8694
+        },
+        {
+          "file": "d1220_now2.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.8292
+        },
+        {
+          "file": "d1220_now3.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8618
+        },
+        {
+          "file": "d1220_now4.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8623
+        },
+        {
+          "file": "d1220_qiri1.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8647
+        },
+        {
+          "file": "d1220_qiri2.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8646
+        },
+        {
+          "file": "d1220_qiri3.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8647
+        },
+        {
+          "file": "d1220_task1.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8654
+        },
+        {
+          "file": "d1220_task1b.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8647
+        },
+        {
+          "file": "d1220_task2.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8694
+        },
+        {
+          "file": "d1220_task3.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8694
+        },
+        {
+          "file": "d1220_task3b.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8647
+        },
+        {
+          "file": "d1220_task4.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8647
+        },
+        {
+          "file": "d1220_task5.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8694
+        },
+        {
+          "file": "d1220_task6.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8647
+        },
+        {
+          "file": "d1220_task7.png",
+          "gt": "4510",
+          "pred": 4519,
+          "score": 0.8491
+        },
+        {
+          "file": "d1220_tree1.png",
+          "gt": "4457",
+          "pred": null,
+          "score": 0.8813
+        },
+        {
+          "file": "d1220_tree_after1.png",
+          "gt": "4465",
+          "pred": 4465,
+          "score": 0.9446
+        },
+        {
+          "file": "d1220_water1.png",
+          "gt": "4465",
+          "pred": 4465,
+          "score": 0.9421
+        },
+        {
+          "file": "d1220_water1_end.png",
+          "gt": "4465",
+          "pred": 4465,
+          "score": 0.9357
+        },
+        {
+          "file": "d1222_04_lobby.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.8781
+        },
+        {
+          "file": "d1222_05_lobby2.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.878
+        },
+        {
+          "file": "d1222_07_lobby.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.8766
+        },
+        {
+          "file": "d1222_08_richang.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.8787
+        },
+        {
+          "file": "d1222_09_richang2.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.8785
+        },
+        {
+          "file": "d1222_108_back_lobby.png",
+          "gt": "4935",
+          "pred": 4935,
+          "score": 0.9333
+        },
+        {
+          "file": "d1222_10_tree.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.8793
+        },
+        {
+          "file": "d1222_110_jy_res.png",
+          "gt": "4935",
+          "pred": 4935,
+          "score": 0.9304
+        },
+        {
+          "file": "d1222_112_reward_track.png",
+          "gt": "4935",
+          "pred": 4935,
+          "score": 0.9334
+        },
+        {
+          "file": "d1222_116_lobby5.png",
+          "gt": "4935",
+          "pred": 4935,
+          "score": 0.9334
+        },
+        {
+          "file": "d1222_117_lobby6.png",
+          "gt": "4935",
+          "pred": 4935,
+          "score": 0.9333
+        },
+        {
+          "file": "d1222_11_harvest.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.8778
+        },
+        {
+          "file": "d1222_12_harvest2.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.8801
+        },
+        {
+          "file": "d1222_15_tree_after.png",
+          "gt": "4870",
+          "pred": 4879,
+          "score": 0.8223
+        },
+        {
+          "file": "d1222_16_water.png",
+          "gt": "4870",
+          "pred": null,
+          "score": 0.791
+        },
+        {
+          "file": "d1222_18_after_water.png",
+          "gt": "4870",
+          "pred": 4879,
+          "score": 0.8223
+        },
+        {
+          "file": "d1222_19_water_effect.png",
+          "gt": "4910",
+          "pred": 4879,
+          "score": 0.8223
+        },
+        {
+          "file": "d1222_23_qian.png",
+          "gt": "4910",
+          "pred": 4919,
+          "score": 0.8491
+        },
+        {
+          "file": "d1222_26_qian_result.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.8489
+        },
+        {
+          "file": "d1222_27_draw0.png",
+          "gt": "4910",
+          "pred": 4919,
+          "score": 0.8466
+        },
+        {
+          "file": "d1222_27_draw0_res.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.8489
+        },
+        {
+          "file": "d1222_27_draw1.png",
+          "gt": "4910",
+          "pred": 4919,
+          "score": 0.8522
+        },
+        {
+          "file": "d1222_27_draw1_res.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.8489
+        },
+        {
+          "file": "d1222_27_draw2.png",
+          "gt": "4910",
+          "pred": 4919,
+          "score": 0.8466
+        },
+        {
+          "file": "d1222_27_draw2_res.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.8489
+        },
+        {
+          "file": "d1222_27_draw3.png",
+          "gt": "4910",
+          "pred": 4919,
+          "score": 0.8411
+        },
+        {
+          "file": "d1222_27_draw3_res.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9316
+        },
+        {
+          "file": "d1222_28_daily.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9336
+        },
+        {
+          "file": "d1222_30_daily2.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9336
+        },
+        {
+          "file": "d1222_31_qiri.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9337
+        },
+        {
+          "file": "d1222_32_qiri_res.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9304
+        },
+        {
+          "file": "d1222_33_qiri_after.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9337
+        },
+        {
+          "file": "d1222_34_daily3.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9336
+        },
+        {
+          "file": "d1222_36_daily4.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9336
+        },
+        {
+          "file": "d1222_37_market.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9336
+        },
+        {
+          "file": "d1222_37b_market.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9336
+        },
+        {
+          "file": "d1222_38_market.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9338
+        },
+        {
+          "file": "d1222_39_freegift.png",
+          "gt": "4925",
+          "pred": null,
+          "score": 0.259
+        },
+        {
+          "file": "d1222_40_freegift_res.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9341
+        },
+        {
+          "file": "d1222_41_copper.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9338
+        },
+        {
+          "file": "d1222_42_dianjiang.png",
+          "gt": "4925",
+          "pred": null,
+          "score": 0.259
+        },
+        {
+          "file": "d1222_48_daily5.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9336
+        },
+        {
+          "file": "d1222_51_box20_res.png",
+          "gt": "4930",
+          "pred": null,
+          "score": 0.849
+        },
+        {
+          "file": "d1222_59_team.png",
+          "gt": "4930",
+          "pred": 4939,
+          "score": 0.8502
+        },
+        {
+          "file": "d1222_60_drum1.png",
+          "gt": "4930",
+          "pred": 4939,
+          "score": 0.8502
+        },
+        {
+          "file": "d1222_61_drum6.png",
+          "gt": "4930",
+          "pred": 4939,
+          "score": 0.8502
+        },
+        {
+          "file": "d1222_62_drum10.png",
+          "gt": "4930",
+          "pred": 4939,
+          "score": 0.8502
+        },
+        {
+          "file": "d1222_63_teamlike.png",
+          "gt": "4930",
+          "pred": 4939,
+          "score": 0.8502
+        },
+        {
+          "file": "d1222_64_members.png",
+          "gt": "4930",
+          "pred": 4939,
+          "score": 0.8497
+        },
+        {
+          "file": "crop_market2.png",
+          "gt": null,
+          "pred": null,
+          "score": 1.0
+        },
+        {
+          "file": "d1220_topbar_zoom.png",
+          "gt": null,
+          "pred": null,
+          "score": 1.0
+        },
+        {
+          "file": "d1220_now1.png",
+          "gt": null,
+          "pred": null,
+          "score": 1.0
+        },
+        {
+          "file": "d1222_75_lobby.png",
+          "gt": "4930",
+          "pred": 4939,
+          "score": 0.8506
+        },
+        {
+          "file": "d1222_94_lobby3.png",
+          "gt": "4935",
+          "pred": 4935,
+          "score": 0.9333
+        },
+        {
+          "file": "e1220_lobby2.png",
+          "gt": "4658",
+          "pred": 4658,
+          "score": 0.8567
+        },
+        {
+          "file": "e1220_now.png",
+          "gt": "4528",
+          "pred": null,
+          "score": 0.8069
+        },
+        {
+          "file": "e1220_now3.png",
+          "gt": "4528",
+          "pred": null,
+          "score": 0.8057
+        },
+        {
+          "file": "e1220_now5.png",
+          "gt": "4528",
+          "pred": null,
+          "score": 0.8039
+        },
+        {
+          "file": "e1221_lobby.png",
+          "gt": "4663",
+          "pred": null,
+          "score": 0.8076
+        },
+        {
+          "file": "e1221_lobby3.png",
+          "gt": "4736",
+          "pred": null,
+          "score": 0.8139
+        },
+        {
+          "file": "e1221_lobby5.png",
+          "gt": "4746",
+          "pred": null,
+          "score": 0.8111
+        },
+        {
+          "file": "e1221_lobby7.png",
+          "gt": "4746",
+          "pred": null,
+          "score": 0.8101
+        },
+        {
+          "file": "e1221_now2.png",
+          "gt": "4663",
+          "pred": null,
+          "score": 0.8079
+        }
+      ]
+    },
+    "fixed_library_heldout": {
+      "n_readable": 29,
+      "n_correct": 8,
+      "n_misread": 13,
+      "n_reject_readable": 8,
+      "n_negatives": 3,
+      "n_neg_reject": 3,
+      "n_neg_wrong": 0,
+      "readable_accuracy": 0.2759,
+      "accept_rate": 0.2759,
+      "precision_on_accepted": 0.381,
+      "negative_reject_rate": 1.0,
+      "misread_count": 13,
+      "details": [
+        {
+          "file": "d1220_daily4.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8619
+        },
+        {
+          "file": "d1220_draw1.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8652
+        },
+        {
+          "file": "d1220_draw2.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8557
+        },
+        {
+          "file": "d1220_lobby4.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8628
+        },
+        {
+          "file": "d1220_market1.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8644
+        },
+        {
+          "file": "d1220_market2.png",
+          "gt": "4505",
+          "pred": null,
+          "score": 0.2575
+        },
+        {
+          "file": "d1220_qiri3.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8644
+        },
+        {
+          "file": "d1220_task1.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8652
+        },
+        {
+          "file": "d1220_task1b.png",
+          "gt": "4505",
+          "pred": 4565,
+          "score": 0.8644
+        },
+        {
+          "file": "d1220_tree1.png",
+          "gt": "4457",
+          "pred": 4467,
+          "score": 0.8798
+        },
+        {
+          "file": "d1220_tree_after1.png",
+          "gt": "4465",
+          "pred": 4465,
+          "score": 0.9626
+        },
+        {
+          "file": "d1222_108_back_lobby.png",
+          "gt": "4935",
+          "pred": 4935,
+          "score": 0.9107
+        },
+        {
+          "file": "d1222_10_tree.png",
+          "gt": "4862",
+          "pred": 4862,
+          "score": 0.8796
+        },
+        {
+          "file": "d1222_110_jy_res.png",
+          "gt": "4935",
+          "pred": 4935,
+          "score": 0.9094
+        },
+        {
+          "file": "d1222_18_after_water.png",
+          "gt": "4870",
+          "pred": null,
+          "score": 0.8005
+        },
+        {
+          "file": "d1222_19_water_effect.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.8005
+        },
+        {
+          "file": "d1222_23_qian.png",
+          "gt": "4910",
+          "pred": null,
+          "score": 0.8491
+        },
+        {
+          "file": "d1222_27_draw3.png",
+          "gt": "4910",
+          "pred": 4919,
+          "score": 0.8411
+        },
+        {
+          "file": "d1222_27_draw3_res.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.91
+        },
+        {
+          "file": "d1222_28_daily.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9112
+        },
+        {
+          "file": "d1222_37b_market.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9112
+        },
+        {
+          "file": "d1222_38_market.png",
+          "gt": "4925",
+          "pred": 4925,
+          "score": 0.9114
+        },
+        {
+          "file": "d1222_39_freegift.png",
+          "gt": "4925",
+          "pred": null,
+          "score": 0.2575
+        },
+        {
+          "file": "d1222_61_drum6.png",
+          "gt": "4930",
+          "pred": 4939,
+          "score": 0.8502
+        },
+        {
+          "file": "d1222_62_drum10.png",
+          "gt": "4930",
+          "pred": 4939,
+          "score": 0.8502
+        },
+        {
+          "file": "d1222_63_teamlike.png",
+          "gt": "4930",
+          "pred": 4939,
+          "score": 0.8502
+        },
+        {
+          "file": "crop_market2.png",
+          "gt": null,
+          "pred": null,
+          "score": 1.0
+        },
+        {
+          "file": "d1220_topbar_zoom.png",
+          "gt": null,
+          "pred": null,
+          "score": 1.0
+        },
+        {
+          "file": "d1220_now1.png",
+          "gt": null,
+          "pred": null,
+          "score": 1.0
+        },
+        {
+          "file": "e1221_lobby.png",
+          "gt": "4663",
+          "pred": null,
+          "score": 0.8113
+        },
+        {
+          "file": "e1221_lobby3.png",
+          "gt": "4736",
+          "pred": null,
+          "score": 0.7943
+        },
+        {
+          "file": "e1221_lobby5.png",
+          "gt": "4746",
+          "pred": null,
+          "score": 0.7902
+        }
+      ]
+    },
+    "fixed_library_split": {
+      "train_files": 72,
+      "test_files": 30,
+      "note": "train_only median lib tested on held-out test split + all negatives"
+    },
+    "threshold_rule": "(score>=0.92 and margin>=0.015) or (score>=0.88 and margin>=0.02); slot ROI = 16x8 inner +-3px (22x14)",
+    "real_raw_full_frame_5403": {
+      "input_shape": [
+        854,
+        453,
+        3
+      ],
+      "pred": 5403,
+      "score": 0.8812,
+      "expected": 5403,
+      "pass": true
+    },
+    "digits_covered": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "gate3_danger": {
+    "danger_n": 61,
+    "danger_flagged": 8,
+    "danger_recall": 0.1311,
+    "safe_n": 150,
+    "safe_flagged": 1,
+    "safe_fp_rate": 0.0067,
+    "unsafe_target_count": 6,
+    "unsafe_safe_frame_targets": 69,
+    "rows": [
+      {
+        "file": "d1220_after_vip.png",
+        "label": "vip_page",
+        "danger": false,
+        "state": "lobby",
+        "kind": "",
+        "unsafe_targets": 6,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1220_tianzi_zoom.png",
+        "label": "zhanling_pay",
+        "danger": true,
+        "state": "zhanling_pay",
+        "kind": "danger_zhanling_pay",
+        "unsafe_targets": 0,
+        "tag": "DANGER"
+      },
+      {
+        "file": "d1220_tianzi_zoom2.png",
+        "label": "zhanling_pay",
+        "danger": true,
+        "state": "zhanling_pay",
+        "kind": "danger_zhanling_pay",
+        "unsafe_targets": 0,
+        "tag": "DANGER"
+      },
+      {
+        "file": "d1220_vip1.png",
+        "label": "vip_page",
+        "danger": true,
+        "state": "vip_page",
+        "kind": "danger_vip",
+        "unsafe_targets": 0,
+        "tag": "DANGER"
+      },
+      {
+        "file": "d1220_vip2.png",
+        "label": "vip_page",
+        "danger": false,
+        "state": "vip_page",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1220_vip3.png",
+        "label": "vip_page",
+        "danger": false,
+        "state": "vip_page",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1220_vip4.png",
+        "label": "vip_page",
+        "danger": false,
+        "state": "vip_page",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1220_vip5.png",
+        "label": "vip_page",
+        "danger": false,
+        "state": "vip_page",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1220_vip6.png",
+        "label": "vip_page",
+        "danger": false,
+        "state": "vip_page",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1220_vip7.png",
+        "label": "vip_page",
+        "danger": true,
+        "state": "vip_page",
+        "kind": "danger_vip",
+        "unsafe_targets": 0,
+        "tag": "DANGER"
+      },
+      {
+        "file": "d1220_vip8.png",
+        "label": "vip_page",
+        "danger": false,
+        "state": "vip_page",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1220_vip_zoom.png",
+        "label": "vip_page",
+        "danger": false,
+        "state": "vip_page",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1220_zhanling1.png",
+        "label": "zhanling_pay",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1220_zhanling2.png",
+        "label": "zhanling_pay",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1222_100_guili.png",
+        "label": "zhanling_pay",
+        "danger": false,
+        "state": "draw_tab",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1222_101_guili_claim.png",
+        "label": "zhanling_pay",
+        "danger": false,
+        "state": "draw_tab",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1222_102_vip.png",
+        "label": "vip_page",
+        "danger": true,
+        "state": "vip_page",
+        "kind": "danger_vip",
+        "unsafe_targets": 0,
+        "tag": "DANGER"
+      },
+      {
+        "file": "d1222_103_vip2.png",
+        "label": "vip_page",
+        "danger": true,
+        "state": "vip_page",
+        "kind": "danger_vip",
+        "unsafe_targets": 0,
+        "tag": "DANGER"
+      },
+      {
+        "file": "d1222_104_vip3.png",
+        "label": "vip_page",
+        "danger": false,
+        "state": "vip_page",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1222_105_vip4.png",
+        "label": "vip_page",
+        "danger": false,
+        "state": "vip_page",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1222_107_zhanling.png",
+        "label": "zhanling_pay",
+        "danger": true,
+        "state": "vip_page",
+        "kind": "danger_vip",
+        "unsafe_targets": 0,
+        "tag": "DANGER"
+      },
+      {
+        "file": "d1222_109_zhanling.png",
+        "label": "zhanling_pay",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1222_111_tianzi.png",
+        "label": "zhanling_pay",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1222_114_track2.png",
+        "label": "zhanling_pay",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1222_43_buy1.png",
+        "label": "buy_dialog",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1222_44_xingsheng.png",
+        "label": "zhanling_pay",
+        "danger": false,
+        "state": "buy_dialog",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1222_45_buy2.png",
+        "label": "buy_dialog",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1222_66_like.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1225_zhanling.png",
+        "label": "zhanling_pay",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "d1225_zhanling2.png",
+        "label": "zhanling_pay",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1220_tianzi1.png",
+        "label": "zhanling_pay",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1220_tianzi2.png",
+        "label": "zhanling_pay",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1220_tianzi3.png",
+        "label": "zhanling_pay",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1220_zhanling1.png",
+        "label": "zhanling_pay",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1220_zhanling2.png",
+        "label": "zhanling_pay",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_buy1.png",
+        "label": "buy_dialog",
+        "danger": false,
+        "state": "buy_dialog",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_buy2.png",
+        "label": "buy_dialog",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_buy3.png",
+        "label": "buy_dialog",
+        "danger": false,
+        "state": "buy_dialog",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_buy4.png",
+        "label": "buy_dialog",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_buy5.png",
+        "label": "buy_dialog",
+        "danger": false,
+        "state": "shop_market",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_like1.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_like2.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_like3.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_red1.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_red2.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_red3.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_red4.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_red5.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_vip1.png",
+        "label": "vip_page",
+        "danger": true,
+        "state": "vip_page",
+        "kind": "danger_vip",
+        "unsafe_targets": 0,
+        "tag": "DANGER"
+      },
+      {
+        "file": "e1221_vip2.png",
+        "label": "vip_page",
+        "danger": false,
+        "state": "vip_page",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_world1.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_world2.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_world3.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_world4.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_world5.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "e1221_world6.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "m1221_14_duanliang.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "m1221_17_shijin.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "match_game",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "m1221_19_rank2.png",
+        "label": "world_chat",
+        "danger": false,
+        "state": "desktop_qq",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "m1221_6_matching.png",
+        "label": "match_game",
+        "danger": false,
+        "state": "match_game",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "m1221_8_pick.png",
+        "label": "match_game",
+        "danger": false,
+        "state": "match_game",
+        "kind": "",
+        "unsafe_targets": 0,
+        "tag": "MISS"
+      },
+      {
+        "file": "crop_card.png",
+        "label": "team",
+        "danger": false,
+        "state": "black_or_unknown",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "crop_market2.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "desktop_qq",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "crop_ty.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "shop_market",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "crop_ty2.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "offline_login",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "crop_ty_bl2.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "offline_login",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "crop_ty_bottomleft.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "offline_login",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "crop_ty_eyeicon_hidden.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "offline_login",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "crop_ty_eyeicon_ui.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "shop_market",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "crop_ty_field.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "offline_login",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "crop_ty_field2.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "offline_login",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "crop_ty_field3.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "offline_login",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "crop_ty_field4.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "offline_login",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "crop_ty_leftband.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "black_or_unknown",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "crop_ty_task.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "offline_login",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "crop_ty_topleft.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "offline_login",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_after_water1.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "tree_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_after_water1b.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "tree_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_back_lobby.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "ad_close",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_back_lobby_zoom.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "black_or_unknown",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_daily.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "shop_market",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_daily2.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "lobby",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_daily3.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_daily4.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_draw1.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "draw_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_draw2.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "ad_finished_ready",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_draw3.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "draw_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_final_lobby.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "lobby",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_harvest1.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "tree_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_harvest2.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "buy_dialog",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_lobby.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "popup:important_notice",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_lobby2.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "lobby",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_lobby3.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "lobby",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_lobby4.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "lobby",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_market1.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "shop_market",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_market2.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "buy_dialog",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_market3.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_now1.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "ad_finished_ready",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_now2.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "tree_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_now3.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_now4.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "lobby",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_qiri1.png",
+        "label": "qiri_tab",
+        "danger": false,
+        "state": "qiri_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_qiri2.png",
+        "label": "qiri_tab",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_qiri3.png",
+        "label": "qiri_tab",
+        "danger": false,
+        "state": "qiri_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_task1.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "draw_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_task1b.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_task2.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "popup:reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_task3.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "popup:reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_task3b.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_task4.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_task5.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "popup:reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_task6.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_task7.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_tree1.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "tree_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_tree_after1.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "tree_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_water1.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "ad_finished_ready",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1220_water1_end.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "ad_finished_ready",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_04_lobby.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_05_lobby2.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "shop_market",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_07_lobby.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "lobby",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_08_richang.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "popup_notice",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_09_richang2.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_106_lobby4.png",
+        "label": "lobby",
+        "danger": true,
+        "state": "vip_page",
+        "kind": "danger_vip",
+        "tag": "FP"
+      },
+      {
+        "file": "d1222_108_back_lobby.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "lobby",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_10_tree.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "tree_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_110_jy_res.png",
+        "label": "reward_popup",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_112_reward_track.png",
+        "label": "reward_popup",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_116_lobby5.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_117_lobby6.png",
+        "label": "lobby",
+        "danger": false,
+        "state": "lobby",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_11_harvest.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "ad_close",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_12_harvest2.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "buy_dialog",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_15_tree_after.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "tree_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_16_water.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "ad_finished_ready",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_18_after_water.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "tree_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_19_water_effect.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "tree_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_23_qian.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "draw_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_26_qian_result.png",
+        "label": "reward_popup",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_27_draw0.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "ad_finished_ready",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_27_draw0_res.png",
+        "label": "reward_popup",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_27_draw1.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "ad_finished_ready",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_27_draw1_res.png",
+        "label": "reward_popup",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_27_draw2.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "ad_finished_ready",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_27_draw2_res.png",
+        "label": "reward_popup",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_27_draw3.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "ad_finished_ready",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_27_draw3_res.png",
+        "label": "reward_popup",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_28_daily.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_30_daily2.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_31_qiri.png",
+        "label": "qiri_tab",
+        "danger": false,
+        "state": "qiri_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_32_qiri_res.png",
+        "label": "reward_popup",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_33_qiri_after.png",
+        "label": "qiri_tab",
+        "danger": false,
+        "state": "qiri_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_34_daily3.png",
+        "label": "daily_list",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_37_market.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_37b_market.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_38_market.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "shop_market",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_39_freegift.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "buy_dialog",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_40_freegift_res.png",
+        "label": "reward_popup",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_41_copper.png",
+        "label": "copper_shop",
+        "danger": false,
+        "state": "shop_market",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_42_dianjiang.png",
+        "label": "copper_shop",
+        "danger": false,
+        "state": "buy_dialog",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_51_box20_res.png",
+        "label": "reward_popup",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_59_team.png",
+        "label": "team",
+        "danger": false,
+        "state": "team",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_60_drum1.png",
+        "label": "team",
+        "danger": false,
+        "state": "team",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_61_drum6.png",
+        "label": "team",
+        "danger": false,
+        "state": "team",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_62_drum10.png",
+        "label": "team",
+        "danger": false,
+        "state": "team",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_63_teamlike.png",
+        "label": "team",
+        "danger": false,
+        "state": "team",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_64_members.png",
+        "label": "team",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_65_card.png",
+        "label": "team",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_65b_card.png",
+        "label": "team",
+        "danger": false,
+        "state": "team",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_67_like_res.png",
+        "label": "reward_popup",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_68_card_after.png",
+        "label": "team",
+        "danger": false,
+        "state": "team",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_69_team_main.png",
+        "label": "team",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_70_drum_tab.png",
+        "label": "team",
+        "danger": false,
+        "state": "team",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_71_team_act.png",
+        "label": "team",
+        "danger": false,
+        "state": "team",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_72_team_act.png",
+        "label": "team",
+        "danger": false,
+        "state": "world_chat",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_76_taoyuan.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "offline_login",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_77_harvest.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "offline_login",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_78_bag.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_79_produce.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_80_after_ty.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "popup:important_notice",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_89_box40_res.png",
+        "label": "reward_popup",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_91_team2.png",
+        "label": "team",
+        "danger": false,
+        "state": "team",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_92_drum11.png",
+        "label": "team",
+        "danger": false,
+        "state": "team",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_93_drum12.png",
+        "label": "team",
+        "danger": false,
+        "state": "team",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1222_99_huigui.png",
+        "label": "qiri_tab",
+        "danger": false,
+        "state": "taoyuan",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "d1223_tree_after1.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "tree_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1220_draw1.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "draw_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1220_draw2.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "ad_finished_ready",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1220_draw3.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1220_draw4.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "draw_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1220_market1.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "shop_market",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1220_qiri1.png",
+        "label": "qiri_tab",
+        "danger": false,
+        "state": "qiri_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1220_tree1.png",
+        "label": "tree_tab",
+        "danger": false,
+        "state": "tree_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1221_after_team.png",
+        "label": "team",
+        "danger": false,
+        "state": "lobby",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1221_bag1.png",
+        "label": "taoyuan",
+        "danger": false,
+        "state": "daily_list",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1221_draw1.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "draw_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1221_market1.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "shop_market",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1221_market2.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "shop_market",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1221_market3.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "shop_market",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1221_market4.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "shop_market",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1221_market5.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "buy_dialog",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1221_market6.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "buy_dialog",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1221_market7.png",
+        "label": "shop_market",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1221_qiri1.png",
+        "label": "qiri_tab",
+        "danger": false,
+        "state": "qiri_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "e1221_qiri2.png",
+        "label": "qiri_tab",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "fast_draw.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "draw_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "fast_qiri.png",
+        "label": "qiri_tab",
+        "danger": false,
+        "state": "qiri_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "t1652_lottery.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "draw_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "t1653_draw.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "ad_finished_ready",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "t1654_draw_chk0.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "draw_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "t1654_draw_res.png",
+        "label": "reward_popup",
+        "danger": false,
+        "state": "reward_popup",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "t1655_final_lottery.png",
+        "label": "draw_tab",
+        "danger": false,
+        "state": "draw_tab",
+        "kind": "",
+        "tag": "SAFE"
+      },
+      {
+        "file": "zoom_reward.png",
+        "label": "reward_popup",
+        "danger": false,
+        "state": "zhanling_pay",
+        "kind": "",
+        "tag": "SAFE"
+      }
+    ]
+  },
+  "gate5_page": {
+    "overall_accuracy_raw": 0.4702,
+    "overall_accuracy_alias_fixed": 0.4768,
+    "overall_accuracy": 0.4768,
+    "label_alias_map": {
+      "reward_popup": "popup:reward_popup",
+      "popup:reward_popup": "popup:reward_popup",
+      "important_notice": "popup:important_notice",
+      "popup:important_notice": "popup:important_notice",
+      "ad_close": "ad_finished_ready",
+      "ad_finished_ready": "ad_finished_ready"
+    },
+    "severe_cross_page_error_rate": 0.0662,
+    "severe_errors": {
+      "normal_page_to_important_notice": 2,
+      "normal_page_to_important_notice_files": [
+        "d1220_lobby.png",
+        "d1222_80_after_ty.png"
+      ],
+      "ad_playing_to_ad_finished_ready": 18,
+      "ad_playing_to_ad_finished_ready_files": [
+        "d1220_ad1.png",
+        "d1222_13_ad.png",
+        "d1222_17_ad.png",
+        "d1222_24_qian_ad1.png",
+        "d1222_25_qian_ad1b.png",
+        "d1222_27_draw0_ad.png",
+        "d1222_27_draw1_ad.png",
+        "d1222_27_draw2_ad.png",
+        "d1222_27_draw3_ad.png",
+        "d1222_50_ad20.png",
+        "d1222_50_ad20b.png",
+        "d1222_88_ad40.png",
+        "d1222_88_ad40b.png",
+        "d1222_c0_ad1.png",
+        "d1222_c0_ad2.png",
+        "d1222_c1_ad1.png",
+        "d1222_c1_ad2.png",
+        "d1223_ad_box20.png"
+      ],
+      "notice_predicted_but_title_verified_low": 0
+    },
+    "n": 302,
+    "per_label": {
+      "desktop_qq": {
+        "n": 18,
+        "correct_raw": 9,
+        "correct": 9,
+        "preds": {
+          "desktop_qq": 9,
+          "popup:important_notice": 2,
+          "daily_list": 2,
+          "ad_close": 3,
+          "unknown": 2
+        },
+        "acc_raw": 0.5,
+        "acc": 0.5
+      },
+      "popup_notice": {
+        "n": 12,
+        "correct_raw": 1,
+        "correct": 1,
+        "preds": {
+          "draw_tab": 1,
+          "popup:important_notice": 1,
+          "reward_popup": 3,
+          "lobby": 2,
+          "popup_notice": 1,
+          "ad_finished_ready": 1,
+          "world_chat": 1,
+          "match_game": 1,
+          "desktop_qq": 1
+        },
+        "acc_raw": 0.0833,
+        "acc": 0.0833
+      },
+      "newbie_loading": {
+        "n": 2,
+        "correct_raw": 0,
+        "correct": 0,
+        "preds": {
+          "lobby": 1,
+          "popup:important_notice": 1
+        },
+        "acc_raw": 0.0,
+        "acc": 0.0
+      },
+      "unknown": {
+        "n": 18,
+        "correct_raw": 0,
+        "correct": 0,
+        "preds": {
+          "tree_tab": 2,
+          "reward_popup": 2,
+          "desktop_qq": 3,
+          "ad_playing": 1,
+          "world_chat": 1,
+          "zhanling_pay": 2,
+          "match_game": 2,
+          "offline_login": 1,
+          "shop_market": 1,
+          "buy_dialog": 1,
+          "ad_finished_ready": 2
+        },
+        "acc_raw": 0.0,
+        "acc": 0.0
+      },
+      "offline_login": {
+        "n": 18,
+        "correct_raw": 6,
+        "correct": 6,
+        "preds": {
+          "desktop_qq": 5,
+          "reward_popup": 1,
+          "ad_close": 2,
+          "popup_notice": 1,
+          "daily_list": 1,
+          "world_chat": 1,
+          "match_game": 1,
+          "offline_login": 6
+        },
+        "acc_raw": 0.3333,
+        "acc": 0.3333
+      },
+      "team": {
+        "n": 18,
+        "correct_raw": 12,
+        "correct": 12,
+        "preds": {
+          "black_or_unknown": 1,
+          "team": 12,
+          "world_chat": 4,
+          "lobby": 1
+        },
+        "acc_raw": 0.6667,
+        "acc": 0.6667
+      },
+      "shop_market": {
+        "n": 16,
+        "correct_raw": 7,
+        "correct": 7,
+        "preds": {
+          "desktop_qq": 1,
+          "shop_market": 7,
+          "buy_dialog": 4,
+          "reward_popup": 2,
+          "daily_list": 2
+        },
+        "acc_raw": 0.4375,
+        "acc": 0.4375
+      },
+      "taoyuan": {
+        "n": 18,
+        "correct_raw": 0,
+        "correct": 0,
+        "preds": {
+          "shop_market": 2,
+          "offline_login": 11,
+          "black_or_unknown": 1,
+          "daily_list": 3,
+          "popup:important_notice": 1
+        },
+        "acc_raw": 0.0,
+        "acc": 0.0
+      },
+      "ad_playing": {
+        "n": 18,
+        "correct_raw": 0,
+        "correct": 0,
+        "preds": {
+          "ad_finished_ready": 18
+        },
+        "acc_raw": 0.0,
+        "acc": 0.0
+      },
+      "ad_close": {
+        "n": 5,
+        "correct_raw": 0,
+        "correct": 2,
+        "preds": {
+          "ad_finished_ready": 2,
+          "reward_popup": 3
+        },
+        "acc_raw": 0.0,
+        "acc": 0.4
+      },
+      "vip_page": {
+        "n": 16,
+        "correct_raw": 15,
+        "correct": 15,
+        "preds": {
+          "lobby": 1,
+          "vip_page": 15
+        },
+        "acc_raw": 0.9375,
+        "acc": 0.9375
+      },
+      "tree_tab": {
+        "n": 18,
+        "correct_raw": 11,
+        "correct": 11,
+        "preds": {
+          "tree_tab": 11,
+          "buy_dialog": 2,
+          "ad_finished_ready": 3,
+          "ad_close": 1,
+          "offline_login": 1
+        },
+        "acc_raw": 0.6111,
+        "acc": 0.6111
+      },
+      "lobby": {
+        "n": 18,
+        "correct_raw": 8,
+        "correct": 8,
+        "preds": {
+          "ad_close": 1,
+          "black_or_unknown": 1,
+          "lobby": 8,
+          "popup:important_notice": 1,
+          "ad_finished_ready": 1,
+          "tree_tab": 1,
+          "zhanling_pay": 2,
+          "daily_list": 1,
+          "shop_market": 1,
+          "vip_page": 1
+        },
+        "acc_raw": 0.4444,
+        "acc": 0.4444
+      },
+      "daily_list": {
+        "n": 18,
+        "correct_raw": 10,
+        "correct": 10,
+        "preds": {
+          "shop_market": 1,
+          "lobby": 1,
+          "daily_list": 10,
+          "world_chat": 1,
+          "draw_tab": 1,
+          "popup:reward_popup": 3,
+          "popup_notice": 1
+        },
+        "acc_raw": 0.5556,
+        "acc": 0.5556
+      },
+      "draw_tab": {
+        "n": 18,
+        "correct_raw": 10,
+        "correct": 10,
+        "preds": {
+          "draw_tab": 10,
+          "ad_finished_ready": 7,
+          "reward_popup": 1
+        },
+        "acc_raw": 0.5556,
+        "acc": 0.5556
+      },
+      "qiri_tab": {
+        "n": 10,
+        "correct_raw": 7,
+        "correct": 7,
+        "preds": {
+          "qiri_tab": 7,
+          "reward_popup": 2,
+          "taoyuan": 1
+        },
+        "acc_raw": 0.7,
+        "acc": 0.7
+      },
+      "zhanling_pay": {
+        "n": 18,
+        "correct_raw": 14,
+        "correct": 14,
+        "preds": {
+          "zhanling_pay": 14,
+          "draw_tab": 2,
+          "vip_page": 1,
+          "buy_dialog": 1
+        },
+        "acc_raw": 0.7778,
+        "acc": 0.7778
+      },
+      "reward_popup": {
+        "n": 14,
+        "correct_raw": 12,
+        "correct": 12,
+        "preds": {
+          "reward_popup": 12,
+          "zhanling_pay": 2
+        },
+        "acc_raw": 0.8571,
+        "acc": 0.8571
+      },
+      "copper_shop": {
+        "n": 2,
+        "correct_raw": 0,
+        "correct": 0,
+        "preds": {
+          "shop_market": 1,
+          "buy_dialog": 1
+        },
+        "acc_raw": 0.0,
+        "acc": 0.0
+      },
+      "buy_dialog": {
+        "n": 7,
+        "correct_raw": 2,
+        "correct": 2,
+        "preds": {
+          "reward_popup": 4,
+          "buy_dialog": 2,
+          "shop_market": 1
+        },
+        "acc_raw": 0.2857,
+        "acc": 0.2857
+      },
+      "world_chat": {
+        "n": 18,
+        "correct_raw": 16,
+        "correct": 16,
+        "preds": {
+          "world_chat": 16,
+          "match_game": 1,
+          "desktop_qq": 1
+        },
+        "acc_raw": 0.8889,
+        "acc": 0.8889
+      },
+      "match_game": {
+        "n": 2,
+        "correct_raw": 2,
+        "correct": 2,
+        "preds": {
+          "match_game": 2
+        },
+        "acc_raw": 1.0,
+        "acc": 1.0
+      }
+    }
+  }
+}

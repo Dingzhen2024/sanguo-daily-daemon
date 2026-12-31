@@ -1,0 +1,35 @@
+{
+  "all_pass": true,
+  "results": [
+    {
+      "mode": "shadow",
+      "pass": true,
+      "exit_code": 0,
+      "result_start_yb": 5000,
+      "halt_reason": null,
+      "clicks_reported": 0,
+      "mock_raw_clicks": 0,
+      "wm_close_calls": 0,
+      "terminate_calls_dry_run": [
+        true
+      ],
+      "daily_report_lines": 6,
+      "status_fields_present": true
+    },
+    {
+      "mode": "live",
+      "pass": true,
+      "exit_code": 0,
+      "result_start_yb": 5000,
+      "halt_reason": null,
+      "clicks_reported": 0,
+      "mock_raw_clicks": 0,
+      "wm_close_calls": 0,
+      "terminate_calls_dry_run": [
+        true
+      ],
+      "daily_report_lines": 6,
+      "status_fields_present": true
+    }
+  ]
+}

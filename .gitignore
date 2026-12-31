@@ -1,0 +1,20 @@
+# 运行环境与依赖
+.venv/
+__pycache__/
+*.pyc
+
+# 运行时数据与产物（含截图、日志、账号相关）
+evidence/
+logs/
+locks/
+state/
+tmp/
+shadow_run_*.json
+probe_result.json
+live_result_*.json
+live_status*.json
+
+# 旧备份与草稿
+*.bak*
+STATUS_SUMMARY.md
+templates_fix_candidates/

@@ -1,0 +1,31 @@
+{
+  "real_policy": true,
+  "policy_import_error": null,
+  "tests": {
+    "test_1_unsupported_schema": {
+      "pass": true,
+      "note": "real_policy=True"
+    },
+    "test_3_ad_normal": {
+      "pass": true,
+      "note": ""
+    },
+    "test_4_ad_timeout": {
+      "pass": true,
+      "note": "clock=75.1"
+    },
+    "test_5_black_unknown_halt": {
+      "pass": true,
+      "note": ""
+    },
+    "test_6_yb_decrease": {
+      "pass": true,
+      "note": "halt=yuanbao decreased 4862 -> 4861"
+    },
+    "test_7_world_friend_once": {
+      "pass": true,
+      "note": ""
+    }
+  },
+  "all_pass": true
+}

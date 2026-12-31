@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "findings": [],
+  "py_files_scanned": 25,
+  "checks_total": 9,
+  "protected_files": {
+    "C:\\Users\\20932\\Doubao\\chats\\2026-12-17\\new-chat\\三国杀每日免费元宝SOP.md": {
+      "size": 5428,
+      "mtime": "2026/12/27 15:43:32",
+      "sha256": "15f0bb6e5bdec275c65346110dde391beb61e2533cda82b4a908231d04d5862e",
+      "untouched": true
+    },
+    "C:\\Users\\20932\\Doubao\\chats\\2026-12-17\\new-chat\\三国杀_启动.py": {
+      "size": 17171,
+      "mtime": "2026/12/18 23:56:16",
+      "sha256": "8fe39a06e3801354d5282e15dcde3bf7c2ba90b6b4d2877b0081d2950a2b773d",
+      "untouched": true
+    }
+  },
+  "checks": [
+    {
+      "file": "src\\win32io.py",
+      "rule": "input_api_location",
+      "snippet": "SetCursorPos (",
+      "pass": true
+    },
+    {
+      "file": "src\\win32io.py",
+      "rule": "input_api_location",
+      "snippet": "SendInput (",
+      "pass": true
+    },
+    {
+      "file": "src\\win32io.py",
+      "rule": "input_api_location",
+      "snippet": "SendInput (",
+      "pass": true
+    },
+    {
+      "file": "src\\win32io.py",
+      "rule": "input_api_location",
+      "snippet": "SendInput (",
+      "pass": true
+    },
+    {
+      "file": "tools\\run_probe.py",
+      "rule": "input_api_location",
+      "snippet": "SetCursorPos (",
+      "pass": true
+    },
+    {
+      "file": "tools\\run_probe.py",
+      "rule": "input_api_location",
+      "snippet": "SendInput (",
+      "pass": true
+    },
+    {
+      "file": "tools\\run_probe.py",
+      "rule": "input_api_location",
+      "snippet": "SendInput (",
+      "pass": true
+    },
+    {
+      "file": "run_daemon.bat",
+      "rule": "bat_ascii_and_crlf",
+      "pass": true
+    },
+    {
+      "file": "run_probe.bat",
+      "rule": "bat_ascii_and_crlf",
+      "pass": true
+    }
+  ]
+}

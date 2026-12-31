@@ -1,0 +1,114 @@
+{
+  "generated_at": "2026-12-27 18:17:05",
+  "real_live_executed_by_team": false,
+  "status_summary_md": {
+    "bytes": 41966,
+    "mtime": "2026-12-27 18:17:05"
+  },
+  "session8_verified": {
+    "lobby_20s": {
+      "loops": 159,
+      "lobby_all": 159,
+      "yb_5403": 159,
+      "capture_p50_ms": 23.88,
+      "loop_p50_ms": 74.84,
+      "loop_p95_ms": 90.9
+    },
+    "shadow_run_2": {
+      "success": true,
+      "start_yb": 5403,
+      "end_yb": 5403,
+      "net_yb": 0,
+      "clicks": 0,
+      "duration_s": 1.486,
+      "shadow_zero_side_effect_cleanup": true
+    },
+    "probe": {
+      "fps": 41.69,
+      "p50_ms": 23.989,
+      "p95_ms": 27.122,
+      "nonblack": 1.0,
+      "sendinput_clicks": 30,
+      "sendinput_hits": 30,
+      "sendinput_p50_ms": 10.658
+    }
+  },
+  "three_final_fixes": {
+    "launcher_reuse": {
+      "already_running": true,
+      "picked_hwnd": 132064,
+      "panel_calls": 0,
+      "yb_start": 5403
+    },
+    "yuanbao_threshold": "(>=0.92 & m>=0.015) or (>=0.88 & m>=0.02) or (>=0.86 & m>=0.03)",
+    "three_real_images_5403": {
+      "client_before_close": 0.8812,
+      "client_after1": 0.8806,
+      "probe_benchmark": 0.8797
+    },
+    "loo": {
+      "n_correct": 32,
+      "n_readable": 99,
+      "accept_rate": 0.3232,
+      "n_misread": 0
+    },
+    "test_fixed_library_misread_note": "test内部固定库断言在加档后报21个错读（LOO为0），已在STATUS_SUMMARY中诚实标注",
+    "shadow_wm_close_zero": true
+  },
+  "coverage_supported_true": [
+    "ad_close",
+    "popups",
+    "yuanbao_read"
+  ],
+  "coverage_supported_false_count": 14,
+  "file_mtimes": {
+    "src/win32io.py": {
+      "bytes": 37460,
+      "mtime": "2026-12-27 18:07:00"
+    },
+    "src/policy.py": {
+      "bytes": 36928,
+      "mtime": "2026-12-27 18:03:03"
+    },
+    "src/vision.py": {
+      "bytes": 29099,
+      "mtime": "2026-12-27 18:15:42"
+    },
+    "src/launcher.py": {
+      "bytes": 51329,
+      "mtime": "2026-12-27 18:14:36"
+    },
+    "src/flow.py": {
+      "bytes": 61764,
+      "mtime": "2026-12-27 18:14:23"
+    },
+    "main.py": {
+      "bytes": 9750,
+      "mtime": "2026-12-27 18:07:29"
+    },
+    "tools/run_probe.py": {
+      "bytes": 27460,
+      "mtime": "2026-12-27 17:53:35"
+    },
+    "run_probe.bat": {
+      "bytes": 161,
+      "mtime": "2026-12-27 17:55:27"
+    },
+    "run_daemon.bat": {
+      "bytes": 229,
+      "mtime": "2026-12-27 17:55:27"
+    },
+    "coverage.json": {
+      "bytes": 7281,
+      "mtime": "2026-12-27 18:16:41"
+    },
+    "templates/manifest.json": {
+      "bytes": 8293,
+      "mtime": "2026-12-27 18:07:30"
+    },
+    "STATUS_SUMMARY.md": {
+      "bytes": 41966,
+      "mtime": "2026-12-27 18:17:05"
+    }
+  }
+}

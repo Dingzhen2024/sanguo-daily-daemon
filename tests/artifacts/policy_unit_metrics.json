@@ -1,0 +1,207 @@
+{
+  "total_tests": 50,
+  "passed": 50,
+  "failed": 0,
+  "cases": [
+    {
+      "case": "test_black_frame_rejected (__main__.TestR3FrameAndPage.test_black_frame_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_chat_input_rect_rejected (__main__.TestR4Blacklist.test_chat_input_rect_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_console_session_refused (__main__.TestTerminateSessionProcesses.test_console_session_refused)",
+      "status": "passed"
+    },
+    {
+      "case": "test_context_factor_rejected (__main__.TestR3FrameAndPage.test_context_factor_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_copper_decrease_halts_when_spend_disabled (__main__.TestCurrencyProtection.test_copper_decrease_halts_when_spend_disabled)",
+      "status": "passed"
+    },
+    {
+      "case": "test_dead_pid_lock_takeover (__main__.TestR1Mutex.test_dead_pid_lock_takeover)",
+      "status": "passed"
+    },
+    {
+      "case": "test_decrease_1_halt (__main__.TestR5Balance.test_decrease_1_halt)",
+      "status": "passed"
+    },
+    {
+      "case": "test_decrease_500_halt (__main__.TestR5Balance.test_decrease_500_halt)",
+      "status": "passed"
+    },
+    {
+      "case": "test_decrease_50_halt (__main__.TestR5Balance.test_decrease_50_halt)",
+      "status": "passed"
+    },
+    {
+      "case": "test_dry_run_terminates_nothing (__main__.TestTerminateSessionProcesses.test_dry_run_terminates_nothing)",
+      "status": "passed"
+    },
+    {
+      "case": "test_duplicate_token_rejected (__main__.TestR6Token.test_duplicate_token_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_dynamic_blocked_rect_rejected (__main__.TestR4Blacklist.test_dynamic_blocked_rect_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_emission_does_not_clear_failure_count (__main__.TestR7Budget.test_emission_does_not_clear_failure_count)",
+      "status": "passed"
+    },
+    {
+      "case": "test_extra_blocked_rect_with_4px_padding_rejected (__main__.TestR4Blacklist.test_extra_blocked_rect_with_4px_padding_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_free_labels_pass (__main__.TestR4Blacklist.test_free_labels_pass)",
+      "status": "passed"
+    },
+    {
+      "case": "test_guard_rejection_blocks_emitter (__main__.TestR8MouseGuard.test_guard_rejection_blocks_emitter)",
+      "status": "passed"
+    },
+    {
+      "case": "test_hotkey_fires_without_binding_or_frame (__main__.TestPanelHotkeyExemption.test_hotkey_fires_without_binding_or_frame)",
+      "status": "passed"
+    },
+    {
+      "case": "test_hotkey_rejected_after_halt (__main__.TestPanelHotkeyExemption.test_hotkey_rejected_after_halt)",
+      "status": "passed"
+    },
+    {
+      "case": "test_hwnd_mismatch_rejected (__main__.TestR2Binding.test_hwnd_mismatch_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_idle_external_input_passes (__main__.TestExternalInput.test_idle_external_input_passes)",
+      "status": "passed"
+    },
+    {
+      "case": "test_important_notice_x_outside_body_rect (__main__.TestR4Blacklist.test_important_notice_x_outside_body_rect)",
+      "status": "passed"
+    },
+    {
+      "case": "test_increase_allowed (__main__.TestR5Balance.test_increase_allowed)",
+      "status": "passed"
+    },
+    {
+      "case": "test_input_size_is_40 (__main__.TestCtypesPrototypes.test_input_size_is_40)",
+      "status": "passed"
+    },
+    {
+      "case": "test_label_blacklist_words (__main__.TestR4Blacklist.test_label_blacklist_words)",
+      "status": "passed"
+    },
+    {
+      "case": "test_max_clicks_enforced (__main__.TestR7Budget.test_max_clicks_enforced)",
+      "status": "passed"
+    },
+    {
+      "case": "test_max_runtime_enforced (__main__.TestR7Budget.test_max_runtime_enforced)",
+      "status": "passed"
+    },
+    {
+      "case": "test_min_interval_rejects_without_sleep (__main__.TestThrottle.test_min_interval_rejects_without_sleep)",
+      "status": "passed"
+    },
+    {
+      "case": "test_minimized_rejected (__main__.TestR2Binding.test_minimized_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_new_period_and_new_frame_pass (__main__.TestR6Token.test_new_period_and_new_frame_pass)",
+      "status": "passed"
+    },
+    {
+      "case": "test_new_period_same_frame_seq_rejected (__main__.TestR6Token.test_new_period_same_frame_seq_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_non_panel_hotkey_rejected (__main__.TestPanelHotkeyExemption.test_non_panel_hotkey_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_only_target_session_pids_touched (__main__.TestTerminateSessionProcesses.test_only_target_session_pids_touched)",
+      "status": "passed"
+    },
+    {
+      "case": "test_page_not_confirmed_rejected (__main__.TestR3FrameAndPage.test_page_not_confirmed_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_price_label (__main__.TestR4Blacklist.test_price_label)",
+      "status": "passed"
+    },
+    {
+      "case": "test_prototypes_declared (__main__.TestCtypesPrototypes.test_prototypes_declared)",
+      "status": "passed"
+    },
+    {
+      "case": "test_recent_external_input_blocks (__main__.TestExternalInput.test_recent_external_input_blocks)",
+      "status": "passed"
+    },
+    {
+      "case": "test_reused_frame_seq_rejected (__main__.TestR3FrameAndPage.test_reused_frame_seq_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_shop_tab_rect_rejected (__main__.TestR4Blacklist.test_shop_tab_rect_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_size_change_10px_rejected (__main__.TestR2Binding.test_size_change_10px_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_size_change_3px_passes (__main__.TestR2Binding.test_size_change_3px_passes)",
+      "status": "passed"
+    },
+    {
+      "case": "test_stale_frame_rejected (__main__.TestR3FrameAndPage.test_stale_frame_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_state_mismatch_rejected (__main__.TestR3FrameAndPage.test_state_mismatch_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_struct_fields_no_overflow (__main__.TestCtypesPrototypes.test_struct_fields_no_overflow)",
+      "status": "passed"
+    },
+    {
+      "case": "test_taoyuan_coin_decrease_halts (__main__.TestCurrencyProtection.test_taoyuan_coin_decrease_halts)",
+      "status": "passed"
+    },
+    {
+      "case": "test_template_factor_rejected (__main__.TestR3FrameAndPage.test_template_factor_rejected)",
+      "status": "passed"
+    },
+    {
+      "case": "test_three_failures_circuit_breaker (__main__.TestR7Budget.test_three_failures_circuit_breaker)",
+      "status": "passed"
+    },
+    {
+      "case": "test_twenty_shadow_actions_no_emitter (__main__.TestShadowMode.test_twenty_shadow_actions_no_emitter)",
+      "status": "passed"
+    },
+    {
+      "case": "test_two_instances_block (__main__.TestR1Mutex.test_two_instances_block)",
+      "status": "passed"
+    },
+    {
+      "case": "test_unreadable_balance_blocks_non_safe_action (__main__.TestR5Balance.test_unreadable_balance_blocks_non_safe_action)",
+      "status": "passed"
+    },
+    {
+      "case": "test_yuqian_decrease_halts (__main__.TestCurrencyProtection.test_yuqian_decrease_halts)",
+      "status": "passed"
+    }
+  ]
+}

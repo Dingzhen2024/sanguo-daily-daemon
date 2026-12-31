@@ -1,0 +1,82 @@
+{
+  "lobby": {
+    "n": 24,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_lobby.png"
+  },
+  "daily": {
+    "n": 24,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_daily.png"
+  },
+  "tree": {
+    "n": 24,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_tree.png"
+  },
+  "draw": {
+    "n": 24,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_draw.png"
+  },
+  "qiri": {
+    "n": 10,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_qiri.png"
+  },
+  "market": {
+    "n": 18,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_market.png"
+  },
+  "drum": {
+    "n": 22,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_drum.png"
+  },
+  "friend": {
+    "n": 17,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_friend.png"
+  },
+  "world": {
+    "n": 6,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_world.png"
+  },
+  "taoyuan": {
+    "n": 24,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_taoyuan.png"
+  },
+  "welfare": {
+    "n": 15,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_welfare.png"
+  },
+  "return": {
+    "n": 18,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_return.png"
+  },
+  "zhanling": {
+    "n": 18,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_zhanling.png"
+  },
+  "vip": {
+    "n": 16,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_vip.png"
+  },
+  "match": {
+    "n": 11,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_match.png"
+  },
+  "buy": {
+    "n": 10,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_buy.png"
+  },
+  "reward": {
+    "n": 24,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_reward.png"
+  },
+  "notice": {
+    "n": 6,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_notice.png"
+  },
+  "ad": {
+    "n": 24,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_ad.png"
+  },
+  "qq": {
+    "n": 24,
+    "sheet": "D:\\sanguo_daemon\\tests\\artifacts\\_explore\\explore_qq.png"
+  }
+}

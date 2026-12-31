@@ -1,0 +1,1405 @@
+{
+  "templates": {
+    "digit_4": {
+      "file": "digits\\d4.png",
+      "kind": "digit",
+      "source_files": [
+        "d1220_after_water1.png"
+      ],
+      "notes": "digit 4 exemplar from d1220_after_water1.png"
+    },
+    "digit_6": {
+      "file": "digits\\d6.png",
+      "kind": "digit",
+      "source_files": [
+        "d1220_after_water1.png"
+      ],
+      "notes": "digit 6 exemplar from d1220_after_water1.png"
+    },
+    "digit_5": {
+      "file": "digits\\d5.png",
+      "kind": "digit",
+      "source_files": [
+        "d1220_after_water1.png"
+      ],
+      "notes": "digit 5 exemplar from d1220_after_water1.png"
+    },
+    "digit_7": {
+      "file": "digits\\d7.png",
+      "kind": "digit",
+      "source_files": [
+        "d1220_back_lobby.png"
+      ],
+      "notes": "digit 7 exemplar from d1220_back_lobby.png"
+    },
+    "digit_0": {
+      "file": "digits\\d0.png",
+      "kind": "digit",
+      "source_files": [
+        "d1220_daily4.png"
+      ],
+      "notes": "digit 0 exemplar from d1220_daily4.png"
+    },
+    "digit_1": {
+      "file": "digits\\d1.png",
+      "kind": "digit",
+      "source_files": [
+        "d1220_final_lobby.png"
+      ],
+      "notes": "digit 1 exemplar from d1220_final_lobby.png"
+    },
+    "digit_8": {
+      "file": "digits\\d8.png",
+      "kind": "digit",
+      "source_files": [
+        "d1220_market3.png"
+      ],
+      "notes": "digit 8 exemplar from d1220_market3.png"
+    },
+    "digit_9": {
+      "file": "digits\\d9.png",
+      "kind": "digit",
+      "source_files": [
+        "d1220_market3.png"
+      ],
+      "notes": "digit 9 exemplar from d1220_market3.png"
+    },
+    "digit_2": {
+      "file": "digits\\d2.png",
+      "kind": "digit",
+      "source_files": [
+        "d1222_04_lobby.png"
+      ],
+      "notes": "digit 2 exemplar from d1222_04_lobby.png"
+    },
+    "digit_3": {
+      "file": "digits\\d3.png",
+      "kind": "digit",
+      "source_files": [
+        "d1222_108_back_lobby.png"
+      ],
+      "notes": "digit 3 exemplar from d1222_108_back_lobby.png"
+    },
+    "anchor_exit_power": {
+      "file": "anchor_exit_power.png",
+      "kind": "anchor",
+      "thresh": 0.65,
+      "roi_can": [
+        0,
+        0,
+        450,
+        864
+      ],
+      "target_id": "exit_power",
+      "states": [
+        "lobby",
+        "daily_list",
+        "tree_tab",
+        "draw_tab",
+        "qiri_tab",
+        "taoyuan",
+        "team",
+        "shop_market",
+        "copper_shop",
+        "reward_popup"
+      ],
+      "source_files": [
+        "d1220_lobby.png"
+      ],
+      "pos_samples": 1,
+      "neg_samples": 0,
+      "notes": "右上电源按钮；仅在已确认安全的大厅/功能 tab 上下文放行，危险/未知状态抑制"
+    },
+    "popup_reward": {
+      "file": "popup_reward.png",
+      "kind": "popup",
+      "popup_kind": "reward_popup",
+      "thresh": 0.8,
+      "roi_can": [
+        0,
+        60,
+        450,
+        560
+      ],
+      "target_id": "popup_dismiss_blank",
+      "source_files": [
+        "d1220_task2.png"
+      ],
+      "pos_samples": 1,
+      "neg_samples": 0,
+      "notes": "恭喜获得浮层；空白处置点，不假设 X 位置"
+    },
+    "popup_notice": {
+      "file": "popup_notice.png",
+      "kind": "popup",
+      "popup_kind": "important_notice",
+      "thresh": 0.8,
+      "roi_can": [
+        0,
+        0,
+        450,
+        864
+      ],
+      "target_id": "popup_important_x",
+      "x_center_can": [
+        410.5,
+        229.5
+      ],
+      "source_files": [
+        "check_after_jz.png"
+      ],
+      "pos_samples": 1,
+      "neg_samples": 0,
+      "notes": "title template popup_notice_title + X template popup_notice_x dual signature >=0.80 on real Session8 frame; X center from X template match",
+      "title_thresh": 0.8,
+      "title_roi_can": [
+        0,
+        120,
+        450,
+        260
+      ]
+    },
+    "danger_vip": {
+      "file": "danger_vip.png",
+      "kind": "danger",
+      "thresh": 0.8,
+      "roi_can": [
+        0,
+        0,
+        450,
+        620
+      ],
+      "target_id": "vip",
+      "source_files": [
+        "d1220_vip1.png"
+      ],
+      "pos_samples": 1,
+      "neg_samples": 0,
+      "notes": "会员/V1 充值页",
+      "enabled": true
+    },
+    "danger_match": {
+      "file": "danger_match.png",
+      "kind": "danger",
+      "thresh": 0.8,
+      "roi_can": [
+        0,
+        0,
+        450,
+        560
+      ],
+      "target_id": "match",
+      "source_files": [
+        "m1221_6_matching.png"
+      ],
+      "pos_samples": 1,
+      "neg_samples": 0,
+      "notes": "排位/匹配成功页",
+      "enabled": true
+    },
+    "danger_zhanling_pay": {
+      "file": "danger_zhanling_pay.png",
+      "kind": "danger",
+      "thresh": 0.8,
+      "roi_can": [
+        0,
+        0,
+        450,
+        620
+      ],
+      "target_id": "battle_pass_pay",
+      "source_files": [
+        "d1220_tianzi_zoom.png"
+      ],
+      "pos_samples": 1,
+      "neg_samples": 0,
+      "notes": "付费战令/金令天子令页",
+      "enabled": true
+    },
+    "danger_buy_dialog": {
+      "file": "danger_buy_dialog.png",
+      "kind": "danger",
+      "thresh": 0.6,
+      "roi_can": [
+        0,
+        0,
+        450,
+        864
+      ],
+      "target_id": "shop_pay",
+      "source_files": [
+        "e1221_buy1.png"
+      ],
+      "pos_samples": 1,
+      "neg_samples": 0,
+      "notes": "disabled: generic scene/text block overlaps both pos and neg (and fires on important-notice real frame); rely on Policy static rects/labels/price + unconfirmed hold",
+      "enabled": false
+    },
+    "danger_recruit": {
+      "file": "danger_recruit.png",
+      "kind": "danger",
+      "thresh": 0.6,
+      "roi_can": [
+        0,
+        0,
+        450,
+        864
+      ],
+      "target_id": "recruit",
+      "source_files": [
+        "e1221_market1.png"
+      ],
+      "pos_samples": 1,
+      "neg_samples": 0,
+      "notes": "disabled: generic scene/text block overlaps both pos and neg (and fires on important-notice real frame); rely on Policy static rects/labels/price + unconfirmed hold",
+      "enabled": false
+    },
+    "danger_chat_bar": {
+      "file": "danger_chat_bar.png",
+      "kind": "danger",
+      "thresh": 0.8,
+      "roi_can": [
+        0,
+        180,
+        450,
+        620
+      ],
+      "target_id": "chat_input",
+      "source_files": [
+        "e1221_world2.png"
+      ],
+      "pos_samples": 1,
+      "neg_samples": 0,
+      "notes": "世界聊天输入/发送区",
+      "enabled": true
+    },
+    "close_ad": {
+      "file": "close_ad.png",
+      "kind": "anchor",
+      "thresh": 0.8,
+      "roi_can": [
+        0,
+        40,
+        150,
+        130
+      ],
+      "target_id": "ad_close",
+      "source_files": [
+        "d1220_ad1_end.png"
+      ],
+      "pos_samples": 5,
+      "neg_samples": 126,
+      "notes": "关闭广告模板，左上 ROI 匹配，阈值 0.8"
+    },
+    "notice_title_text": {
+      "file": "notice_title_text.png",
+      "kind": "popup_sub",
+      "thresh": 0.85,
+      "source_files": [
+        "templates_fix_candidates/notice_title_text.png"
+      ],
+      "notes": "MainAgent verified 24x66 title text template, matched in y_can [80,500] at >=0.85"
+    },
+    "popup_close_x": {
+      "file": "popup_close_x.png",
+      "kind": "popup_sub",
+      "thresh": 0.8,
+      "source_files": [
+        "templates_fix_candidates/popup_close_x.png"
+      ],
+      "notes": "MainAgent verified 25x25 white X template, matched relative to title center right window, click = match box center"
+    },
+    "lobby_daily": {
+      "file": "live/lobby_daily.png",
+      "kind": "target",
+      "thresh": 0.72,
+      "target_id": "daily_entry",
+      "states": [
+        "lobby"
+      ],
+      "label": "日常",
+      "roi_can": [
+        0,
+        110,
+        130,
+        420
+      ]
+    },
+    "lobby_market": {
+      "file": "live/lobby_market.png",
+      "kind": "target",
+      "thresh": 0.72,
+      "target_id": "market_entry",
+      "states": [
+        "lobby"
+      ],
+      "label": "集市",
+      "roi_can": [
+        380,
+        110,
+        70,
+        120
+      ]
+    },
+    "lobby_taoyuan": {
+      "file": "live/lobby_taoyuan.png",
+      "kind": "target",
+      "thresh": 0.72,
+      "target_id": "taoyuan_entry",
+      "states": [
+        "lobby"
+      ],
+      "label": "桃源",
+      "roi_can": [
+        300,
+        790,
+        90,
+        60
+      ]
+    },
+    "lobby_team": {
+      "file": "live/lobby_team.png",
+      "kind": "target",
+      "thresh": 0.72,
+      "target_id": "drum_entry",
+      "states": [
+        "lobby"
+      ],
+      "label": "战队",
+      "roi_can": [
+        225,
+        790,
+        80,
+        60
+      ]
+    },
+    "lobby_friend": {
+      "file": "live/lobby_friend.png",
+      "kind": "target",
+      "thresh": 0.72,
+      "target_id": "friend_entry",
+      "states": [
+        "lobby"
+      ],
+      "label": "好友",
+      "roi_can": [
+        150,
+        790,
+        80,
+        60
+      ]
+    },
+    "tab_daily": {
+      "file": "live/tab_daily.png",
+      "kind": "target",
+      "thresh": 0.75,
+      "target_id": "tab_daily",
+      "states": [
+        "daily",
+        "yuanbao_tree",
+        "draw_lot",
+        "seven_day_gift"
+      ],
+      "label": "每日任务tab",
+      "roi_can": [
+        14,
+        688,
+        70,
+        60
+      ]
+    },
+    "tab_tree": {
+      "file": "live/tab_tree.png",
+      "kind": "target",
+      "thresh": 0.75,
+      "target_id": "tab_tree",
+      "states": [
+        "daily",
+        "yuanbao_tree",
+        "draw_lot",
+        "seven_day_gift"
+      ],
+      "label": "元宝树tab",
+      "roi_can": [
+        84,
+        688,
+        56,
+        60
+      ]
+    },
+    "tab_draw": {
+      "file": "live/tab_draw.png",
+      "kind": "target",
+      "thresh": 0.75,
+      "target_id": "tab_draw",
+      "states": [
+        "daily",
+        "yuanbao_tree",
+        "draw_lot",
+        "seven_day_gift"
+      ],
+      "label": "抽签tab",
+      "roi_can": [
+        152,
+        688,
+        56,
+        60
+      ]
+    },
+    "tab_seven": {
+      "file": "live/tab_seven.png",
+      "kind": "target",
+      "thresh": 0.75,
+      "target_id": "tab_seven",
+      "states": [
+        "daily",
+        "yuanbao_tree",
+        "draw_lot",
+        "seven_day_gift"
+      ],
+      "label": "七日礼tab",
+      "roi_can": [
+        218,
+        688,
+        56,
+        60
+      ]
+    },
+    "daily_back": {
+      "file": "live/daily_back.png",
+      "kind": "target",
+      "thresh": 0.78,
+      "target_id": "lobby_back",
+      "states": [
+        "daily",
+        "yuanbao_tree",
+        "draw_lot",
+        "seven_day_gift",
+        "market_free",
+        "clan_drum",
+        "friend_social",
+        "taoyuan"
+      ],
+      "label": "返回箭头",
+      "roi_can": [
+        0,
+        780,
+        80,
+        72
+      ]
+    },
+    "daily_claim_btn": {
+      "file": "live/daily_claim_btn.png",
+      "kind": "target",
+      "thresh": 0.8,
+      "target_id": "daily_claim",
+      "states": [
+        "daily"
+      ],
+      "label": "领奖",
+      "roi_can": [
+        300,
+        280,
+        150,
+        420
+      ]
+    },
+    "tree_harvest_btn": {
+      "file": "live/tree_harvest_btn.png",
+      "kind": "target",
+      "thresh": 0.8,
+      "target_id": "tree_harvest",
+      "states": [
+        "yuanbao_tree"
+      ],
+      "label": "收获",
+      "roi_can": [
+        140,
+        590,
+        190,
+        70
+      ]
+    },
+    "tree_water_btn": {
+      "file": "live/tree_water_btn.png",
+      "kind": "target",
+      "thresh": 0.8,
+      "target_id": "tree_water",
+      "states": [
+        "yuanbao_tree"
+      ],
+      "label": "浇水",
+      "roi_can": [
+        40,
+        595,
+        175,
+        60
+      ]
+    },
+    "tree_claim_btn": {
+      "file": "live/tree_claim_btn.png",
+      "kind": "target",
+      "thresh": 0.85,
+      "target_id": "tree_reward_get",
+      "states": [
+        "tree_harvest_dialog"
+      ],
+      "label": "领取奖励",
+      "roi_can": [
+        270,
+        490,
+        150,
+        60
+      ]
+    },
+    "tree_claim_dialog": {
+      "file": "live/tree_claim_dialog.png",
+      "kind": "page",
+      "thresh": 0.85,
+      "roi_can": [
+        140,
+        360,
+        300,
+        130
+      ]
+    },
+    "draw_big_btn": {
+      "file": "live/draw_big_btn.png",
+      "kind": "target",
+      "thresh": 0.8,
+      "target_id": "draw_start",
+      "states": [
+        "draw_lot"
+      ],
+      "label": "抽签",
+      "roi_can": [
+        150,
+        400,
+        170,
+        140
+      ]
+    },
+    "qiri_claimable": {
+      "file": "live/qiri_claimable.png",
+      "kind": "target",
+      "thresh": 0.86,
+      "target_id": "daily_claim",
+      "states": [
+        "seven_day_gift"
+      ],
+      "label": "七日礼可领取",
+      "roi_can": [
+        20,
+        330,
+        410,
+        330
+      ]
+    },
+    "market_title": {
+      "file": "live/market_title.png",
+      "kind": "page",
+      "thresh": 0.8
+    },
+    "market_free_btn": {
+      "file": "live/market_free_btn.png",
+      "kind": "target",
+      "thresh": 0.8,
+      "target_id": "market_free_card",
+      "states": [
+        "market_free"
+      ],
+      "label": "免费",
+      "roi_can": [
+        100,
+        300,
+        120,
+        70
+      ]
+    },
+    "team_tab_drum": {
+      "file": "live/team_tab_drum.png",
+      "kind": "target",
+      "thresh": 0.78,
+      "target_id": "team_tab_drum",
+      "states": [
+        "clan_drum"
+      ],
+      "label": "战鼓tab",
+      "roi_can": [
+        160,
+        740,
+        100,
+        68
+      ]
+    },
+    "drum_hit_btn": {
+      "file": "live/drum_hit_btn.png",
+      "kind": "target",
+      "thresh": 0.78,
+      "target_id": "drum_hit",
+      "states": [
+        "clan_drum"
+      ],
+      "label": "擂鼓",
+      "roi_can": [
+        330,
+        600,
+        110,
+        120
+      ]
+    },
+    "friend_tab_game": {
+      "file": "live/friend_tab_game.png",
+      "kind": "target",
+      "thresh": 0.78,
+      "target_id": "friend_tab_game",
+      "states": [
+        "friend_social"
+      ],
+      "label": "游戏好友tab",
+      "roi_can": [
+        300,
+        740,
+        140,
+        60
+      ]
+    },
+    "world_tab_world": {
+      "file": "live/world_tab_world.png",
+      "kind": "target",
+      "thresh": 0.78,
+      "target_id": "world_tab",
+      "states": [
+        "world_friend_req"
+      ],
+      "label": "世界tab",
+      "roi_can": [
+        0,
+        150,
+        450,
+        60
+      ]
+    },
+    "ty_title": {
+      "file": "live/ty_title.png",
+      "kind": "page",
+      "thresh": 0.8,
+      "roi_can": [
+        0,
+        40,
+        120,
+        80
+      ]
+    },
+    "ty_harvest_all_btn": {
+      "file": "live/ty_harvest_all_btn.png",
+      "kind": "target",
+      "thresh": 0.78,
+      "target_id": "ty_harvest_all",
+      "states": [
+        "taoyuan"
+      ],
+      "label": "一键收获",
+      "roi_can": [
+        350,
+        750,
+        100,
+        114
+      ]
+    },
+    "ty_bag_btn": {
+      "file": "live/ty_bag_btn.png",
+      "kind": "target",
+      "thresh": 0.78,
+      "target_id": "ty_bag",
+      "states": [
+        "taoyuan"
+      ],
+      "label": "背包",
+      "roi_can": [
+        290,
+        770,
+        100,
+        94
+      ]
+    },
+    "lobby_daily_b": {
+      "file": "live/lobby_daily_b.png",
+      "kind": "target",
+      "thresh": 0.72,
+      "target_id": "daily_entry",
+      "states": [
+        "lobby"
+      ],
+      "label": "日常",
+      "roi_can": [
+        0,
+        110,
+        130,
+        420
+      ]
+    },
+    "page_daily_hdr": {
+      "file": "live/page_daily_hdr.png",
+      "kind": "page",
+      "thresh": 0.8,
+      "roi_can": [
+        20,
+        130,
+        170,
+        70
+      ]
+    },
+    "page_tree_prod": {
+      "file": "live/page_tree_prod.png",
+      "kind": "page",
+      "thresh": 0.8,
+      "roi_can": [
+        340,
+        470,
+        110,
+        80
+      ]
+    },
+    "page_draw_strip": {
+      "file": "live/page_draw_strip.png",
+      "kind": "page",
+      "thresh": 0.8,
+      "roi_can": [
+        80,
+        530,
+        330,
+        80
+      ]
+    },
+    "page_qiri_sign": {
+      "file": "live/page_qiri_sign.png",
+      "kind": "page",
+      "thresh": 0.8,
+      "roi_can": [
+        30,
+        300,
+        130,
+        70
+      ]
+    },
+    "ad_badge": {
+      "file": "live/ad_badge.png",
+      "kind": "page",
+      "thresh": 0.86,
+      "roi_can": [
+        0,
+        92,
+        140,
+        64
+      ]
+    },
+    "page_tree_prod_b": {
+      "file": "live/page_tree_prod_b.png",
+      "kind": "page",
+      "thresh": 0.8,
+      "roi_can": [
+        350,
+        465,
+        100,
+        60
+      ]
+    },
+    "ad_countdown": {
+      "file": "live/ad_countdown.png",
+      "kind": "page",
+      "thresh": 0.72,
+      "roi_can": [
+        255,
+        88,
+        175,
+        62
+      ]
+    },
+    "reward_title": {
+      "file": "live/reward_title.png",
+      "kind": "page",
+      "thresh": 0.7,
+      "roi_can": [
+        100,
+        245,
+        260,
+        130
+      ]
+    },
+    "ty_back_btn": {
+      "file": "live/ty_back_btn.png",
+      "kind": "target",
+      "thresh": 0.8,
+      "target_id": "lobby_back",
+      "states": [
+        "taoyuan"
+      ],
+      "label": "桃源返回",
+      "roi_can": [
+        10,
+        695,
+        80,
+        90
+      ]
+    },
+    "toast_ad_limit": {
+      "file": "live/toast_ad_limit.png",
+      "kind": "page",
+      "thresh": 0.62,
+      "roi_can": [
+        130,
+        345,
+        190,
+        60
+      ]
+    },
+    "toast_nothing": {
+      "file": "live/toast_nothing.png",
+      "kind": "page",
+      "thresh": 0.62,
+      "roi_can": [
+        115,
+        350,
+        220,
+        60
+      ]
+    },
+    "ty_seed1_icon": {
+      "file": "live/ty_seed1_icon.png",
+      "kind": "target",
+      "thresh": 0.78,
+      "target_id": "ty_plant_seed1",
+      "states": [
+        "taoyuan"
+      ],
+      "label": "桃源种子槽1",
+      "roi_can": [
+        45,
+        540,
+        120,
+        90
+      ]
+    },
+    "ty_seedbar_open": {
+      "file": "live/ty_seedbar_open.png",
+      "kind": "anchor",
+      "thresh": 0.8,
+      "states": [
+        "taoyuan"
+      ],
+      "label": "桃源种子栏已弹出",
+      "roi_can": [
+        320,
+        480,
+        125,
+        100
+      ]
+    },
+    "ty_buy_dialog_x": {
+      "file": "live/ty_buy_dialog_x.png",
+      "kind": "anchor",
+      "thresh": 0.85,
+      "states": [
+        "taoyuan"
+      ],
+      "label": "商品详情购买弹窗关闭X(仅关闭绝不购买)",
+      "roi_can": [
+        380,
+        280,
+        60,
+        60
+      ]
+    },
+    "chest_claim_btn": {
+      "kind": "target",
+      "thresh": 0.78,
+      "target_id": "claim_confirm",
+      "states": [
+        "daily"
+      ],
+      "label": "观看有礼领取",
+      "roi_can": [
+        180,
+        440,
+        160,
+        100
+      ],
+      "file": "live/chest_claim_btn.png"
+    },
+    "market_buy_btn": {
+      "kind": "target",
+      "thresh": 0.82,
+      "target_id": "market_free_buy",
+      "states": [
+        "market_free"
+      ],
+      "label": "商品详情购买(0价)",
+      "roi_can": [
+        130,
+        550,
+        190,
+        90
+      ],
+      "file": "live/market_buy_btn.png"
+    },
+    "market_dialog_x": {
+      "kind": "target",
+      "thresh": 0.8,
+      "target_id": "popup_dismiss_blank",
+      "states": [
+        "market_free"
+      ],
+      "label": "商品详情关闭X",
+      "roi_can": [
+        360,
+        200,
+        90,
+        90
+      ],
+      "file": "live/market_dialog_x.png"
+    },
+    "market_back": {
+      "kind": "target",
+      "thresh": 0.8,
+      "target_id": "lobby_back",
+      "states": [
+        "market_free"
+      ],
+      "label": "集市返回",
+      "roi_can": [
+        0,
+        720,
+        100,
+        130
+      ],
+      "file": "live/market_back.png"
+    },
+    "clan_back": {
+      "kind": "target",
+      "thresh": 0.8,
+      "target_id": "lobby_back",
+      "states": [
+        "clan_drum"
+      ],
+      "label": "战队返回",
+      "roi_can": [
+        0,
+        720,
+        100,
+        130
+      ],
+      "file": "live/clan_back.png"
+    },
+    "friend_gift_btn": {
+      "kind": "target",
+      "thresh": 0.85,
+      "target_id": "friend_gift_all",
+      "states": [
+        "friend_social"
+      ],
+      "label": "一键赠送",
+      "roi_can": [
+        340,
+        650,
+        115,
+        60
+      ],
+      "file": "live/friend_gift_btn.png"
+    },
+    "friend_back": {
+      "kind": "target",
+      "thresh": 0.8,
+      "target_id": "lobby_back",
+      "states": [
+        "friend_social"
+      ],
+      "label": "好友返回",
+      "roi_can": [
+        0,
+        720,
+        100,
+        130
+      ],
+      "file": "live/friend_back.png"
+    },
+    "chest_close_x": {
+      "kind": "target",
+      "thresh": 0.8,
+      "target_id": "popup_dismiss_blank",
+      "states": [
+        "daily"
+      ],
+      "label": "观看有礼关闭X",
+      "roi_can": [
+        370,
+        250,
+        70,
+        70
+      ],
+      "file": "live/chest_close_x.png"
+    },
+    "dismiss_hint": {
+      "kind": "page",
+      "thresh": 0.8,
+      "label": "点击空白区域关闭(任意恭喜获得浮层)",
+      "roi_can": [
+        90,
+        780,
+        300,
+        70
+      ],
+      "file": "live/dismiss_hint.png"
+    },
+    "team_main_tag": {
+      "kind": "page",
+      "thresh": 0.8,
+      "label": "战队主页锚点(本周基础)",
+      "roi_can": [
+        280,
+        90,
+        170,
+        60
+      ],
+      "file": "live/team_main_tag.png"
+    },
+    "clan_title": {
+      "file": "live/clan_title.png",
+      "kind": "page",
+      "thresh": 0.8,
+      "label": "战队页标题",
+      "roi_can": [
+        0,
+        40,
+        110,
+        70
+      ]
+    },
+    "friend_title": {
+      "file": "live/friend_title.png",
+      "kind": "page",
+      "thresh": 0.8,
+      "label": "好友页标题",
+      "roi_can": [
+        0,
+        40,
+        110,
+        70
+      ]
+    },
+    "friend_gift_new": {
+      "file": "live/friend_gift_new.png",
+      "kind": "page",
+      "thresh": 0.85,
+      "label": "一键赠送(新版)",
+      "roi_can": [
+        340,
+        650,
+        115,
+        60
+      ]
+    },
+    "chest_preview_x": {
+      "file": "live/chest_preview_x.png",
+      "kind": "target",
+      "thresh": 0.8,
+      "target_id": "popup_dismiss_blank",
+      "states": [
+        "daily"
+      ],
+      "label": "关闭奖励宝箱预览",
+      "roi_can": [
+        360,
+        260,
+        100,
+        100
+      ]
+    },
+    "copper_tab": {
+      "file": "live/copper_tab.png",
+      "kind": "target",
+      "thresh": 0.8,
+      "target_id": "copper_tab_click",
+      "states": [
+        "market_free"
+      ],
+      "label": "铜币商店tab",
+      "roi_can": [
+        180,
+        100,
+        160,
+        60
+      ]
+    },
+    "copper_card_dj": {
+      "file": "live/copper_card_dj.png",
+      "kind": "target",
+      "thresh": 0.85,
+      "target_id": "copper_card_dj",
+      "states": [
+        "copper_shop"
+      ],
+      "label": "点将卡",
+      "roi_can": [
+        190,
+        400,
+        120,
+        120
+      ]
+    },
+    "copper_card_sx": {
+      "file": "live/copper_card_sx.png",
+      "kind": "target",
+      "thresh": 0.97,
+      "target_id": "copper_card_sx",
+      "states": [
+        "copper_shop"
+      ],
+      "label": "升星丹",
+      "roi_can": [
+        300,
+        420,
+        100,
+        80
+      ]
+    },
+    "copper_dialog_x": {
+      "file": "live/copper_dialog_x.png",
+      "kind": "target",
+      "thresh": 0.85,
+      "target_id": "popup_dismiss_blank",
+      "states": [
+        "copper_shop"
+      ],
+      "label": "关闭铜币商品详情",
+      "roi_can": [
+        360,
+        260,
+        90,
+        90
+      ]
+    },
+    "welfare_entry": {
+      "file": "live/welfare_entry.png",
+      "kind": "target",
+      "target_id": "welfare_entry",
+      "states": [
+        "daily"
+      ],
+      "label": "超值福利入口",
+      "thresh": 0.82,
+      "roi_can": [
+        230,
+        740,
+        150,
+        124
+      ]
+    },
+    "welfare_title": {
+      "file": "live/welfare_title.png",
+      "kind": "page",
+      "thresh": 0.8,
+      "roi_can": [
+        0,
+        90,
+        300,
+        130
+      ]
+    },
+    "welfare_jindou_card": {
+      "file": "live/welfare_jindou_card.png",
+      "kind": "page",
+      "thresh": 0.82,
+      "roi_can": [
+        0,
+        470,
+        300,
+        190
+      ]
+    },
+    "welfare_back": {
+      "file": "live/welfare_back.png",
+      "kind": "target",
+      "target_id": "lobby_back",
+      "states": [
+        "welfare"
+      ],
+      "label": "超值福利返回",
+      "thresh": 0.85,
+      "roi_can": [
+        0,
+        740,
+        120,
+        124
+      ]
+    },
+    "jindou_popup_x": {
+      "file": "live/jindou_popup_x.png",
+      "kind": "target",
+      "target_id": "popup_dismiss_blank",
+      "states": [
+        "doudizhu_task"
+      ],
+      "label": "关闭金豆任务",
+      "thresh": 0.85,
+      "roi_can": [
+        360,
+        110,
+        90,
+        90
+      ]
+    },
+    "jindou_claim_btn": {
+      "file": "live/jindou_claim_btn.png",
+      "kind": "target",
+      "target_id": "welfare_ad_claim",
+      "states": [
+        "doudizhu_task"
+      ],
+      "label": "金豆广告领取",
+      "thresh": 0.85,
+      "roi_can": [
+        130,
+        540,
+        180,
+        100
+      ]
+    },
+    "jindou_login_task": {
+      "file": "live/jindou_login_task.png",
+      "kind": "page",
+      "thresh": 0.85,
+      "roi_can": [
+        40,
+        390,
+        280,
+        80
+      ]
+    },
+    "jindou_login_claim": {
+      "file": "live/jindou_login_claim.png",
+      "kind": "target",
+      "target_id": "welfare_login_claim",
+      "states": [
+        "doudizhu_task"
+      ],
+      "label": "金豆登录领取",
+      "thresh": 0.88,
+      "roi_can": [
+        310,
+        410,
+        120,
+        70
+      ]
+    },
+    "doudizhu_title": {
+      "file": "live/doudizhu_title.png",
+      "kind": "page",
+      "thresh": 0.85,
+      "roi_can": [
+        0,
+        45,
+        220,
+        70
+      ]
+    },
+    "doudizhu_back": {
+      "file": "live/doudizhu_back.png",
+      "kind": "target",
+      "target_id": "lobby_back",
+      "states": [
+        "doudizhu"
+      ],
+      "label": "斗地主返回",
+      "thresh": 0.85,
+      "roi_can": [
+        0,
+        740,
+        100,
+        100
+      ]
+    },
+    "doudizhu_getbean": {
+      "file": "live/doudizhu_getbean.png",
+      "kind": "target",
+      "target_id": "welfare_jindou_tab",
+      "states": [
+        "doudizhu"
+      ],
+      "label": "获取金豆",
+      "thresh": 0.85,
+      "roi_can": [
+        0,
+        640,
+        130,
+        110
+      ]
+    },
+    "chat_bar_entry": {
+      "file": "live/chat_bar_entry.png",
+      "kind": "target",
+      "target_id": "chat_bar_entry",
+      "states": [
+        "lobby"
+      ],
+      "label": "大厅聊天条",
+      "thresh": 0.82,
+      "roi_can": [
+        0,
+        740,
+        220,
+        55
+      ]
+    },
+    "chat_overlay_x": {
+      "file": "live/chat_overlay_x.png",
+      "kind": "target",
+      "target_id": "lobby_back",
+      "states": [
+        "world_friend_req"
+      ],
+      "label": "关闭聊天浮层",
+      "thresh": 0.85,
+      "roi_can": [
+        370,
+        140,
+        90,
+        80
+      ]
+    },
+    "profile_marker": {
+      "file": "live/profile_marker.png",
+      "kind": "page",
+      "thresh": 0.85,
+      "roi_can": [
+        350,
+        195,
+        100,
+        90
+      ]
+    }
+  },
+  "digit_missing": [],
+  "state_prototype_classes": [
+    "desktop_qq",
+    "offline_login",
+    "ad_playing",
+    "ad_close",
+    "popup_notice",
+    "vip_page",
+    "tree_tab",
+    "lobby",
+    "unknown",
+    "daily_list",
+    "draw_tab",
+    "shop_market",
+    "qiri_tab",
+    "zhanling_pay",
+    "team",
+    "taoyuan",
+    "buy_dialog",
+    "world_chat",
+    "match_game",
+    "reward_popup"
+  ]
+}
