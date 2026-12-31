@@ -1,0 +1,7 @@
+# 直接依赖（2026-12-31 实测版本，Python 3.x / Windows）
+numpy==2.5.5
+opencv-python==5.1.0.95
+rapidocr-onnxruntime==1.2.3
+
+# 说明：rapidocr-onnxruntime 会自动带入 onnxruntime / pillow / pyclipper / shapely / PyYAML / six / packaging / protobuf / flatbuffers；
+# 如手工装，可直接 `pip install -r requirements.txt`，其余由其依赖解析。

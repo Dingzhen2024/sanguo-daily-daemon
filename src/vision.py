@@ -84,7 +84,11 @@ def write_image(path: str, img: np.ndarray) -> bool:
     try:
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         ext = os.path.splitext(path)[1] or ".png"
-        ok, buf = cv2.imencode(ext, img)
+        # 2026-12-31: 证据帧改存 JPG（质量 82，约为 PNG 体积的 1/5；带文字的截图仍清晰可读）
+        if ext.lower() in (".jpg", ".jpeg"):
+            ok, buf = cv2.imencode(ext, img, [int(cv2.IMWRITE_JPEG_QUALITY), 82])
+        else:
+            ok, buf = cv2.imencode(ext, img)
         if not ok:
             return False
         buf.tofile(path)

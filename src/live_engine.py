@@ -1700,7 +1700,8 @@ class LiveEngine:
     def _save_ev(self, tag, can):
         try:
             os.makedirs(self.evidence_dir, exist_ok=True)
-            name = f"{self._click_seq:03d}_{tag}.png"
+            # 2026-12-31: 证据帧改存 .jpg（质量 82）以压缩体积
+            name = f"{self._click_seq:03d}_{tag}.jpg"
             p = os.path.join(self.evidence_dir, name)
             write_image(p, can)
             self.evidence_files.append(name)
