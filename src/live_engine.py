@@ -142,6 +142,10 @@ DAILY_GO_WHITELIST = {
 }
 DAILY_DRAG_FROM_TO = ((240.0, 640.0), (240.0, 360.0))   # 上滑一屏（规范 450x864）
 DAILY_MAX_SCROLL = 10
+# 第一步「读全部每日任务」：专用滚动状态（不影响上面「前往」的滚动计数）
+DAILY_SCAN_TOP_FROM_TO = ((240.0, 360.0), (240.0, 640.0))  # 下滑回顶部
+DAILY_SCAN_MAX_SCROLL = 10
+DAILY_SCAN_TOP_MAX = 10
 # 重新启用某阶段时要清掉耗尽标记/点击计数的模板
 DAILY_GO_REARM_TEMPLATES = {
     "s_clan": ("drum_hit_btn", "team_tab_drum", "clan_back"),
@@ -463,6 +467,16 @@ class LiveEngine:
         self.daily_scrolled = 0          # 当前这次进入日常页后已上滑次数
         self.daily_at_bottom = False     # 已滑到底（再拖无变化）
         self._daily_post_gray = None     # 上一轮拖完稳定后的灰帧（判橡胶回弹到底）
+        # 2026-12-31 第一步：先把每日任务列表全部 OCR 读下来（第二步筛选明天做）
+        self.daily_tasks = {}            # title -> {title, progress, done, cur, total}
+        self.daily_scan_collected = False
+        self.daily_scan_done = False
+        self.daily_scan_scrolled = 0
+        self.daily_scan_at_bottom = False
+        self.daily_scan_returning = False
+        self.daily_scan_top_steps = 0
+        self._daily_scan_prev_gray = None
+        self._daily_scan_top_gray = None
         self._prev_main_page = None
 
     # ---------------------------------------------------------------- utils
@@ -856,6 +870,15 @@ class LiveEngine:
                 # 2026-12-30 每日任务「前往」：无领奖可点时，扫当前视口的白名单任务
                 # 点同行「前往」去做（必要时拖动列表看下面）；命中即返回 click/drag
                 if page == "daily" and st["key"] == "s_daily" and not others_pending:
+                    # 2026-12-31 第一步：先把每日任务全部读下来，再进入筛选/前往
+                    if not self.daily_scan_done:
+                        scan_act = self._daily_scan_step(obs)
+                        if isinstance(scan_act, dict) and "drag" in scan_act:
+                            self.clean_streak.pop(st["key"], None)
+                            return scan_act
+                        if scan_act is not None:
+                            self.clean_streak.pop(st["key"], None)
+                            return scan_act
                     go = self._daily_go_step(obs)
                     if isinstance(go, dict) and "drag" in go:
                         self.clean_streak.pop(st["key"], None)
@@ -1350,6 +1373,208 @@ class LiveEngine:
         if key == "s_clan":
             self.team_tab_tries = 0
         self.stage_acted.discard(key)
+
+    # ---------------------------------------- 每日任务 OCR 全量读取（第一步）
+    def _daily_tasks_path(self):
+        return self.config.get("daily_tasks_path") or os.path.join(
+            os.path.dirname(self._daily_state_path()), "daily_tasks.json")
+
+    def _merge_daily_tasks(self, tasks):
+        """把当前视口 OCR 到的任务并进当日任务表；同名任务保留非空进度。"""
+        for t in (tasks or []):
+            title = (t.get("title") or "").strip()
+            if not title:
+                continue
+            prev = self.daily_tasks.get(title)
+            if prev is None:
+                self.daily_tasks[title] = {
+                    "title": title,
+                    "progress": t.get("progress") or "",
+                    "cur": t.get("cur"),
+                    "total": t.get("total"),
+                    "done": bool(t.get("done")),
+                    "score": t.get("score", 0.0),
+                }
+            else:
+                if t.get("progress"):
+                    prev["progress"] = t["progress"]
+                    prev["cur"] = t.get("cur")
+                    prev["total"] = t.get("total")
+                    prev["done"] = bool(t.get("done"))
+                prev["score"] = max(float(prev.get("score") or 0.0),
+                                    float(t.get("score") or 0.0))
+
+    def _save_daily_tasks(self):
+        tasks = list(self.daily_tasks.values())
+        payload = {
+            "date": time.strftime("%Y-%m-%d"),
+            "captured_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "count": len(tasks),
+            "tasks": tasks,
+        }
+        path = self._daily_tasks_path()
+        try:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            tmp = path + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(payload, f, ensure_ascii=False, indent=2)
+            os.replace(tmp, path)
+        except Exception as e:
+            self.log(f"daily tasks save failed: {e}")
+        self.log(f"daily tasks read: {len(tasks)} 条 -> {path}")
+        for i, t in enumerate(tasks, 1):
+            state = "已完成" if t.get("done") else (
+                "未完成" if t.get("progress") else "进度未知")
+            self.log(f"  daily[{i}] {t['title']} {t.get('progress') or '-'} {state}")
+
+    def _finish_daily_scan_collect(self):
+        if self.daily_scan_collected:
+            return
+        self.daily_scan_collected = True
+        self._save_daily_tasks()
+        self.daily_scan_returning = True
+
+    def _finish_daily_scan_done(self):
+        if not self.daily_scan_collected:
+            self.daily_scan_collected = True
+            self._save_daily_tasks()
+        self.daily_scan_returning = False
+        self.daily_scan_done = True
+        # 回到顶部后复位「前往」流程的滚动状态，让后续从第一屏重新扫
+        self.daily_scrolled = 0
+        self.daily_at_bottom = False
+        self._daily_post_gray = None
+        self.log(f"daily scan done: {len(self.daily_tasks)} 条 → 回到列表顶部，"
+                 f"开始原有筛选/前往流程")
+
+    def _daily_scan_step(self, obs):
+        """第一步：OCR 当前视口任务 → 上滑一屏 → 到底读全 → 下滑回顶部。"""
+        can = getattr(obs, "canonical_bgr", None) if obs is not None else None
+        if can is None:
+            return None
+        if self.daily_scan_returning:
+            if self.daily_scan_top_steps >= DAILY_SCAN_TOP_MAX:
+                self._finish_daily_scan_done()
+                return None
+            return {"drag": "scan_down"}
+        if self.daily_scan_at_bottom:
+            self._finish_daily_scan_collect()
+            return {"drag": "scan_down"}
+        try:
+            tasks = self.vision.read_daily_tasks(can)
+        except Exception as e:
+            self.log(f"daily scan OCR exception: {e}")
+            tasks = []
+        self._merge_daily_tasks(tasks)
+        self.log(f"daily scan view #{self.daily_scan_scrolled + 1}: OCR {len(tasks)} 条"
+                 f"（累计 {len(self.daily_tasks)}）")
+        if self.daily_scan_scrolled >= DAILY_SCAN_MAX_SCROLL:
+            self.daily_scan_at_bottom = True
+            self._finish_daily_scan_collect()
+            return {"drag": "scan_down"}
+        return {"drag": "scan_up"}
+
+    def _do_daily_scan_drag(self, pre_gray, direction):
+        """第一步全量读取专用拖动：direction='up' 上滑看下面；'down' 滑回顶部。"""
+        if direction == "up":
+            (x0, y0), (x1, y1) = DAILY_DRAG_FROM_TO
+        else:
+            (x0, y0), (x1, y1) = DAILY_SCAN_TOP_FROM_TO
+        nx0, ny0 = canonical_to_client_norm(x0, y0)
+        nx1, ny1 = canonical_to_client_norm(x1, y1)
+        try:
+            self.win32.drag_client(self.hwnd, nx0, ny0, nx1, ny1)
+        except Exception as e:
+            self.log(f"daily scan drag({direction}) failed: {e}")
+            if direction == "up":
+                self.daily_scan_at_bottom = True
+            else:
+                self._finish_daily_scan_done()
+            return "drag"
+        pg = pre_gray.astype(np.int16)
+        if direction == "up":
+            self.daily_scan_scrolled += 1
+            t0 = self.clock()
+            moved = False
+            diff = 0.0
+            while self.clock() - t0 < 2.0:
+                self.sleep(0.12)
+                try:
+                    fr = self.win32.capture(self.hwnd)
+                    can = cv2.resize(fr.bgr, (450, 864), interpolation=cv2.INTER_AREA)
+                    g = cv2.cvtColor(can, cv2.COLOR_BGR2GRAY).astype(np.int16)
+                except Exception:
+                    continue
+                diff = float(np.mean(np.abs(g - pg)))
+                if diff > 1.2:
+                    moved = True
+                    break
+            if not moved:
+                self.daily_scan_at_bottom = True
+                self.log(f"daily scan drag #{self.daily_scan_scrolled}: no change "
+                         f"(diff={diff:.2f}) -> bottom")
+                return "drag"
+            self.settle_until = self.clock() + 0.6
+            self.sleep(0.45)
+            try:
+                fr2 = self.win32.capture(self.hwnd)
+                can2 = cv2.resize(fr2.bgr, (450, 864), interpolation=cv2.INTER_AREA)
+                g2 = cv2.cvtColor(can2, cv2.COLOR_BGR2GRAY).astype(np.int16)
+                prev = self._daily_scan_prev_gray
+                d2 = (float(np.mean(np.abs(g2 - prev)))
+                      if prev is not None and prev.shape == g2.shape else None)
+                self._daily_scan_prev_gray = g2
+                if d2 is not None and d2 <= 1.5:
+                    self.daily_scan_at_bottom = True
+                    self.log(f"daily scan drag #{self.daily_scan_scrolled}: moved"
+                             f"(diff={diff:.2f}) but same as previous stable "
+                             f"(diff={d2:.2f}) -> bottom")
+                    return "drag"
+            except Exception:
+                pass
+            self.log(f"daily scan drag #{self.daily_scan_scrolled}: moved (diff={diff:.2f})")
+            return "drag"
+        # down: 滑回顶部
+        self.daily_scan_top_steps += 1
+        t0 = self.clock()
+        moved = False
+        diff = 0.0
+        while self.clock() - t0 < 1.5:
+            self.sleep(0.12)
+            try:
+                fr = self.win32.capture(self.hwnd)
+                can = cv2.resize(fr.bgr, (450, 864), interpolation=cv2.INTER_AREA)
+                g = cv2.cvtColor(can, cv2.COLOR_BGR2GRAY).astype(np.int16)
+            except Exception:
+                continue
+            diff = float(np.mean(np.abs(g - pg)))
+            if diff > 1.2:
+                moved = True
+                break
+        if not moved:
+            self.log(f"daily scan return-top #{self.daily_scan_top_steps}: no change "
+                     f"(diff={diff:.2f}) -> top")
+            self._finish_daily_scan_done()
+            return "drag"
+        self.sleep(0.45)
+        try:
+            fr2 = self.win32.capture(self.hwnd)
+            can2 = cv2.resize(fr2.bgr, (450, 864), interpolation=cv2.INTER_AREA)
+            g2 = cv2.cvtColor(can2, cv2.COLOR_BGR2GRAY).astype(np.int16)
+            prev = self._daily_scan_top_gray
+            d2 = (float(np.mean(np.abs(g2 - prev)))
+                  if prev is not None and prev.shape == g2.shape else None)
+            self._daily_scan_top_gray = g2
+            if d2 is not None and d2 <= 1.5:
+                self.log(f"daily scan return-top #{self.daily_scan_top_steps}: same as "
+                         f"previous stable (diff={d2:.2f}) -> top")
+                self._finish_daily_scan_done()
+                return "drag"
+        except Exception:
+            pass
+        if self.daily_scan_top_steps >= DAILY_SCAN_TOP_MAX:
+            self._finish_daily_scan_done()
+        return "drag"
 
     def _daily_go_step(self, obs):
         """每日任务页：在「前往」按钮列找与白名单标题同行的「前往」→ 点它去做任务。
@@ -2036,6 +2261,11 @@ class LiveEngine:
             self.log(f"fail: {act['fail']} page={page} hits={sorted(hits.keys())}")
             return "fatal:" + act["fail"]
         if isinstance(act, dict) and "drag" in act:
+            d = act.get("drag")
+            if d == "scan_up":
+                return self._do_daily_scan_drag(gray, "up")
+            if d == "scan_down":
+                return self._do_daily_scan_drag(gray, "down")
             return self._do_daily_drag(gray)
 
         action = Action(

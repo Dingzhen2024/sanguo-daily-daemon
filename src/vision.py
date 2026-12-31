@@ -12,6 +12,7 @@ import os
 import json
 import csv
 import dataclasses
+import re
 from typing import Any, Optional
 
 import cv2
@@ -740,6 +741,103 @@ class VisionEngine:
                 if yb2 is not None:
                     return yb2, sc2
         return yb, sc
+
+    # ----- 每日任务 OCR（第一步：把日常任务页当前视口的任务全部读下来）-----
+    DAILY_TASK_CROP_Y = (250, 738)   # canonical y0,y1：避开顶栏/活跃条与底部导航
+    _DAILY_PROG_RE = re.compile(r"[（(]\s*(\d+)\s*/\s*(\d+)\s*[)）]")
+
+    @staticmethod
+    def _clean_daily_title(txt: str) -> str:
+        """只清掉 OCR 并进标题框的按钮词/空白，不按“包含前往”整行丢弃。"""
+        s = re.sub(r"\s+", "", str(txt or ""))
+        s = re.sub(r"[>›→»]+$", "", s)
+        s = re.sub(r"(前往|领奖|已领取|已完成)$", "", s)
+        s = re.sub(r"[>›→»]+$", "", s)
+        if s in ("日常", "每日任务"):
+            return ""
+        if len(s) < 3 or not re.search(r"[\u4e00-\u9fff]", s):
+            return ""
+        return s
+
+    def read_daily_tasks(self, canonical_bgr: np.ndarray) -> list[dict]:
+        """RapidOCR 读取日常任务页当前视口内所有任务行。
+
+        返回按 y 排序的列表，每项：
+          {"title": 任务标题, "progress": "当前/目标" 或 "",
+           "cur": int|None, "total": int|None, "done": bool,
+           "y": 行中心 y, "score": 标题 OCR 分数}
+        只读标题列（x0 40~90）与进度列（x0>300）；过滤奖励 x50/前往/标签等。
+        """
+        if canonical_bgr is None:
+            return []
+        can = to_canonical(canonical_bgr)
+        if can is None or can.size == 0:
+            return []
+        ocr = self._get_ocr()
+        if ocr is None:
+            return []
+        y0, y1 = self.DAILY_TASK_CROP_Y
+        crop = can[y0:y1, :]
+        if crop.size == 0 or crop.shape[0] < 20:
+            return []
+        try:
+            res, _el = ocr(crop)
+        except Exception:
+            return []
+        prog_items = []   # (y_center, cur, total, score)
+        rows = []         # (y_center, x0, txt, score)
+        for r in (res or []):
+            try:
+                box = r[0]
+                txt = str(r[1]).strip()
+                sc = float(r[2])
+            except Exception:
+                continue
+            if not txt:
+                continue
+            xs = [float(p[0]) for p in box]
+            ys = [float(p[1]) for p in box]
+            x_min, x_max = min(xs), max(xs)
+            yc = y0 + (min(ys) + max(ys)) / 2.0
+            m = self._DAILY_PROG_RE.search(txt)
+            if m and x_max > 300:
+                prog_items.append((yc, int(m.group(1)), int(m.group(2)), sc))
+                # OCR 偶发把“标题+前往/进度”并成一个框：保留进度左侧的标题部分
+                prefix = self._clean_daily_title(txt[:m.start()])
+                if prefix and 40 <= x_min <= 90:
+                    rows.append((yc, x_min, prefix, sc))
+                continue
+            # 标题：左对齐在 x≈48，排除左侧小标签“日常”(x≈23) 与奖励/按钮文字
+            if x_min < 40 or x_min > 90:
+                continue
+            title = self._clean_daily_title(txt)
+            if not title:
+                continue
+            rows.append((yc, x_min, title, sc))
+        rows.sort(key=lambda t: t[0])
+        out = []
+        seen_y = []
+        for yc, x_min, txt, sc in rows:
+            if any(abs(yc - sy) < 18.0 for sy in seen_y):
+                continue
+            seen_y.append(yc)
+            best = None
+            for py, cur, tot, psc in prog_items:
+                if abs(py - yc) <= 22.0 and (best is None or abs(py - yc) < abs(best[0] - yc)):
+                    best = (py, cur, tot, psc)
+            cur = best[1] if best else None
+            tot = best[2] if best else None
+            out.append({
+                "title": txt,
+                "progress": f"{cur}/{tot}" if best is not None else "",
+                "cur": cur,
+                "total": tot,
+                "done": bool(best is not None and tot and cur >= tot),
+                "y": round(yc, 1),
+                "score": round(sc, 3),
+            })
+        out.sort(key=lambda d: d["y"])
+        return out
 
     # ----- 目标锚点 -----
 
