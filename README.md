@@ -44,7 +44,7 @@ tests/                 离线测试（mock / 故障注入；直接 python tests\
 docs/ARCH_SPEC.md      早期模块接口契约（v1 设计文档，部分已过时，以代码为准）
 logs/                  运行日志（live_last.log 等）
 evidence/<tag>/        运行证据截图（每次点击前后 pre/post，.jpg）
-state/                 状态：daily_done.json（当日已完成阶段）、yb_daily.png（START/END 元宝截图）
+state/                 状态：daily_done.json（当日已完成阶段）、daily_yb.json（当日元宝累计）、yb_daily.png（START/END 元宝截图）
 ```
 
 ## 运行
@@ -70,7 +70,7 @@ state/                 状态：daily_done.json（当日已完成阶段）、yb_
 `s_clan` 战队 · `s_copper` 铜币商店 · `s_daily` 日常任务（活跃值 100 闭环）· `s_draw` 抽签 · `s_friend` 好友 · `s_market` 免费商城 · `s_qiri` 七日礼 · `s_taoyuan` 桃源 · `s_tree` 元宝树 · `s_welfare` 福利 · `s_world` 世界频道
 
 ### 定时任务
-每天 12:00 由外部定时任务触发 `run_live.py`；结束后读取 `state/yb_daily.png`（上半 START、下半 END）生成六行日报，失败时首行写卡点与证据截图路径。
+每天 12:00 由外部定时任务触发 `run_live.py`；结束后读取 `state/yb_daily.png`（上半 START、下半 END）生成六行日报，日报元宝行附带当日累计 `日积累`（`state/daily_yb.json` 按自然日累加多次运行/重试的净增），失败时首行写卡点与证据截图路径。
 
 ## config.json 主要参数
 

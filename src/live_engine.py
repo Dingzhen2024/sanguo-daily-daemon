@@ -25,6 +25,7 @@ Unhandled pages / missing anchors stop the run (halt reason recorded).
 """
 import json
 import os
+import re
 import time
 
 import cv2
@@ -151,6 +152,29 @@ DAILY_GO_REARM_TEMPLATES = {
     "s_clan": ("drum_hit_btn", "team_tab_drum", "clan_back"),
     "s_friend": ("friend_gift_btn", "friend_gift_new", "friend_tab_game", "friend_back"),
 }
+# 2027-01-01 每日任务分选：只把明确列入的标题判为“要做”，其余默认为跳过。
+# kind="stage" 表示已有独立阶段负责，s_daily 只核对完成状态；
+# kind="handler" 表示需要点“前往”后交给新处理器（arena=演武场，执行流程待接入）。
+DAILY_TASK_SELECT_RULES = (
+    (re.compile(r"^完成七日礼签到$"), "stage", "s_qiri"),
+    (re.compile(r"^收获\d+次元宝树$"), "stage", "s_tree"),
+    (re.compile(r"^抽签\d+次$"), "stage", "s_draw"),
+    (re.compile(r"^集市购买任意商品$"), "stage", "s_market"),
+    (re.compile(r"^战队敲鼓\d+次$"), "stage", "s_clan"),
+    (re.compile(r"^桃源收获\d+次植物$"), "stage", "s_taoyuan"),
+    (re.compile(r"^赠送友情或为任意玩家点赞$"), "stage", "s_friend"),
+    (re.compile(r"^消耗\d+铜币$"), "stage", "s_copper"),
+    (re.compile(r"^击败\d+名玩家$"), "handler", "arena"),
+    (re.compile(r"^累计使用\d+张牌$"), "handler", "arena"),
+    (re.compile(r"^累计造成\d+点伤害$"), "handler", "arena"),
+)
+# 命中即标为禁止项（红线优先于标题规则；当前分选里红线标题本来也不在白名单）
+DAILY_TASK_BLOCK_RULES = (
+    (re.compile(r"^(消耗|花费|使用)\d+元宝$"), "涉及消耗元宝红线"),
+    (re.compile(r"分享"), "分享红线"),
+    (re.compile(r"充值|免广告"), "付费红线"),
+)
+DAILY_TASK_SELECT_VERSION = "2027-01-01.1"
 # 看到这些页面不算“换了主页面”（弹层/广告/加载中）
 TRANSIENT_PAGES = ("reward_popup", "ad_badge", "ad_finished_ready",
                    "daily_family_blank", "page_loading",
@@ -329,7 +353,8 @@ def _register_live_targets():
 class LiveEngine:
     def __init__(self, *, config, win32, policy, vision, hwnd, pid,
                  evidence_dir, status_path, result_path,
-                 stages=None, clock=time.monotonic, sleep=time.sleep, log_fn=None):
+                 stages=None, clock=time.monotonic, sleep=time.sleep, log_fn=None,
+                 ocr_log_path=None):
         self.config = config
         self.win32 = win32
         self.policy = policy
@@ -345,6 +370,10 @@ class LiveEngine:
         self.evidence_dir = evidence_dir
         self.status_path = status_path
         self.result_path = result_path
+        if ocr_log_path is None:
+            root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            ocr_log_path = os.path.join(root, "logs", "ocr_results.md")
+        self.ocr_log_path = ocr_log_path
         self.clock = clock
         self.sleep = sleep
         self.log_fn = log_fn or (lambda m: None)
@@ -381,6 +410,12 @@ class LiveEngine:
         self.daily_skipped = []
         self._load_daily_done()
         self.exhausted = set()
+        # 监控用：当前阶段名 + 最近一次 OCR 摘要（上一次运行的不带入本轮）
+        self.current_stage = None
+        self.last_ocr = None
+        self._status_state = "running"
+        self._status_phase = None
+        self._status_error = None
         # 大厅「日常」入口首击偶发不生效（2026-12-28 r 轮实况）：同一 tmpl 失败 1 次先重试，第 2 次才 exhaust
         self.lobby_entry_miss = {}
         self.click_counts = {}
@@ -477,6 +512,9 @@ class LiveEngine:
         self.daily_scan_top_steps = 0
         self._daily_scan_prev_gray = None
         self._daily_scan_top_gray = None
+        # 2027-01-01 第二步：全量任务分选结果（title -> 计划项；summary 落盘）
+        self.daily_task_plan = {}
+        self.daily_selection = {}
         self._prev_main_page = None
 
     # ---------------------------------------------------------------- utils
@@ -525,6 +563,68 @@ class LiveEngine:
             os.replace(tmp, p)
         except Exception as e:
             self.log(f"daily_done save failed: {e}")
+
+    def _daily_yb_state_path(self):
+        return self.config.get("daily_yb_state_path") or os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "state", "daily_yb.json")
+
+    def _update_daily_yb(self, yb_start, yb_end, net, success, halt_reason):
+        """按自然日累计元宝净增：当天多次运行（含失败重试）逐段相加。
+        返回 {"date","start_yb","end_yb","net_yb"}；测试模式不读不写状态文件。"""
+        today = time.strftime("%Y-%m-%d")
+        seg_net = net
+        if seg_net is None and yb_start is not None and yb_end is not None:
+            seg_net = yb_end - yb_start
+        cur = {"date": today, "start_yb": yb_start, "end_yb": yb_end, "net_yb": seg_net}
+        if not self.config.get("persist_daily_state", True):
+            return cur
+        path = self._daily_yb_state_path()
+        data = None
+        try:
+            if os.path.isfile(path):
+                with open(path, "r", encoding="utf-8") as f:
+                    old = json.load(f)
+                if old.get("date") == today:
+                    data = old
+        except Exception as e:
+            self.log(f"daily_yb state read failed: {e}")
+        if data is None:
+            data = {"date": today, "start_yb": None, "end_yb": None,
+                    "net_yb": None, "segments": []}
+        segs = data.get("segments")
+        if not isinstance(segs, list):
+            segs = []
+        # 兼容只有汇总字段、没有 segments 的旧格式：把已有汇总视为当天第一段。
+        if not segs and data.get("net_yb") is not None and data.get("date") == today:
+            segs.append({"time": "", "start_yb": data.get("start_yb"),
+                         "end_yb": data.get("end_yb"),
+                         "net_yb": data.get("net_yb"), "legacy": True})
+        if yb_start is not None or yb_end is not None or seg_net is not None:
+            segs.append({
+                "time": time.strftime("%Y-%m-%d %H:%M:%S"),
+                "start_yb": yb_start, "end_yb": yb_end,
+                "net_yb": seg_net, "success": bool(success),
+                "halt_reason": halt_reason,
+            })
+        if data.get("start_yb") is None and yb_start is not None:
+            data["start_yb"] = yb_start
+        if yb_end is not None:
+            data["end_yb"] = yb_end
+        nets = [s.get("net_yb") for s in segs
+                if isinstance(s.get("net_yb"), (int, float))]
+        data["segments"] = segs
+        data["net_yb"] = int(sum(nets)) if nets else None
+        try:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            tmp = path + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False, indent=2)
+            os.replace(tmp, path)
+        except Exception as e:
+            self.log(f"daily_yb state save failed: {e}")
+        return {"date": data.get("date"), "start_yb": data.get("start_yb"),
+                "end_yb": data.get("end_yb"), "net_yb": data.get("net_yb")}
 
     def mark_done(self, key):
         self.done.add(key)
@@ -1404,13 +1504,87 @@ class LiveEngine:
                 prev["score"] = max(float(prev.get("score") or 0.0),
                                     float(t.get("score") or 0.0))
 
+    @staticmethod
+    def _classify_daily_task(task):
+        """按分选规则判定单条任务：allowed 才做；红线/未列入默认跳过。"""
+        title = str((task or {}).get("title") or "").strip()
+        done = bool((task or {}).get("done"))
+        for pat, reason in DAILY_TASK_BLOCK_RULES:
+            if pat.search(title):
+                return {"selected": False, "status": "blocked", "kind": "",
+                        "target": "", "reason": reason}
+        for pat, kind, target in DAILY_TASK_SELECT_RULES:
+            if pat.search(title):
+                if done:
+                    return {"selected": True, "status": "done", "kind": kind,
+                            "target": target, "reason": "已完成"}
+                status = "pending_handler" if kind == "handler" else "todo"
+                reason = ("待接入%s执行" % target) if kind == "handler" else ("由%s负责" % target)
+                return {"selected": True, "status": status, "kind": kind,
+                        "target": target, "reason": reason}
+        return {"selected": False, "status": "skipped", "kind": "",
+                "target": "", "reason": "未列入可做清单"}
+
+    def _build_daily_selection(self):
+        """全量扫描结束后生成分选结果：selected/todo/pending/skipped 与逐条计划。"""
+        plan = {}
+        selected = []
+        todo = []
+        pending = []
+        skipped = []
+        for title, t in self.daily_tasks.items():
+            c = self._classify_daily_task(t)
+            item = {
+                "title": title,
+                "progress": t.get("progress") or "",
+                "done": bool(t.get("done")),
+                "selected": c["selected"],
+                "status": c["status"],
+                "kind": c["kind"],
+                "target": c["target"],
+                "reason": c["reason"],
+            }
+            plan[title] = item
+            if item["selected"]:
+                selected.append(title)
+                if item["status"] == "todo":
+                    todo.append({"title": title, "target": item["target"],
+                                 "kind": item["kind"]})
+                elif item["status"] == "pending_handler":
+                    todo.append({"title": title, "target": item["target"],
+                                 "kind": item["kind"]})
+                    pending.append({"title": title, "target": item["target"]})
+            else:
+                skipped.append({"title": title, "reason": item["reason"],
+                                "status": item["status"]})
+        self.daily_task_plan = plan
+        self.daily_selection = {
+            "version": DAILY_TASK_SELECT_VERSION,
+            "selected": selected,
+            "todo": todo,
+            "pending_handler": pending,
+            "skipped": skipped,
+            "by_title": plan,
+        }
+        self.log(f"daily selection: 选中 {len(selected)} 条（待做 {len(todo)}，"
+                 f"其中待接入处理器 {len(pending)}），跳过 {len(skipped)} 条")
+        for title in selected:
+            it = plan[title]
+            self.log(f"  daily select[{it['status']}/{it['target'] or it['kind']}] "
+                     f"{title} {it['progress'] or '-'}")
+        for it in skipped:
+            self.log(f"  daily skip[{it['status']}] {it['title']}: {it['reason']}")
+
     def _save_daily_tasks(self):
         tasks = list(self.daily_tasks.values())
+        if not self.daily_selection:
+            self._build_daily_selection()
         payload = {
             "date": time.strftime("%Y-%m-%d"),
             "captured_at": time.strftime("%Y-%m-%d %H:%M:%S"),
             "count": len(tasks),
             "tasks": tasks,
+            "selection": self.daily_selection,
         }
         path = self._daily_tasks_path()
         try:
@@ -1460,10 +1634,14 @@ class LiveEngine:
         if self.daily_scan_at_bottom:
             self._finish_daily_scan_collect()
             return {"drag": "scan_down"}
+        view = self.daily_scan_scrolled + 1
         try:
             tasks = self.vision.read_daily_tasks(can)
+            self._record_ocr(f"每日任务扫描（第{view}屏）",
+                             self._daily_tasks_to_ocr_lines(tasks))
         except Exception as e:
             self.log(f"daily scan OCR exception: {e}")
+            self._record_ocr(f"每日任务扫描（第{view}屏）", [f"OCR 异常: {e}"])
             tasks = []
         self._merge_daily_tasks(tasks)
         self.log(f"daily scan view #{self.daily_scan_scrolled + 1}: OCR {len(tasks)} 条"
@@ -1933,14 +2111,79 @@ class LiveEngine:
         except Exception:
             pass
 
+    def _append_ocr_md(self, kind, lines, ts):
+        path = self.ocr_log_path
+        if not path:
+            return
+        d = os.path.dirname(path)
+        if d:
+            os.makedirs(d, exist_ok=True)
+        stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(ts))
+        body = list(lines or [])
+        if not body:
+            body = ["（无结果）"]
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(f"## {stamp} {kind}\n")
+            for ln in body:
+                f.write(f"- {str(ln).replace(chr(10), ' ')}\n")
+            f.write("\n")
+
+    def _record_ocr(self, kind, lines):
+        """记录一次 OCR 结果：追加到 logs/ocr_results.md，并刷新状态供监控窗读取。"""
+        now = time.time()
+        lines = [str(x) for x in (lines or [])]
+        self.last_ocr = {
+            "ts": now,
+            "kind": str(kind),
+            "summary": lines,
+        }
+        try:
+            self._append_ocr_md(kind, lines, now)
+        except Exception as e:
+            self.log(f"ocr md append failed: {e}")
+        try:
+            self._write_status(self._status_state, phase=self._status_phase,
+                               error=self._status_error)
+        except Exception:
+            pass
+
+    def _daily_tasks_to_ocr_lines(self, tasks):
+        lines = []
+        for t in (tasks or []):
+            title = str(t.get("title") or "").strip()
+            if not title:
+                continue
+            state = "已完成" if t.get("done") else (
+                "未完成" if t.get("progress") else "进度未知")
+            lines.append(f"{title} {t.get('progress') or '-'} {state}")
+        return lines or ["（未识别到任务）"]
+
+    def _update_stage_for_page(self, page):
+        key = None
+        for s in self.stages:
+            if s.get("page") == page:
+                key = s.get("key")
+                break
+        if key is None and page == "doudizhu_task":
+            if any(s.get("key") == "s_welfare" for s in self.stages):
+                key = "s_welfare"
+        if key and key != self.current_stage:
+            self.current_stage = key
+            self._write_status("running")
+
     def _write_status(self, state, phase=None, error=None):
         try:
+            self._status_state = state
+            self._status_phase = phase
+            self._status_error = error
             st = {
                 "pid": os.getpid(), "mode": "live",
                 "state": state, "phase": phase or state,
                 "clicks": int(getattr(self.policy, "total_clicks", 0)),
                 "yb_start": self.yb_start, "yb_last": self.last_yb,
                 "done": sorted(self.done), "last_error": error,
+                "stage": self.current_stage,
+                "ocr_last": self.last_ocr,
                 "heartbeat_ts": time.time(),
             }
             tmp = self.status_path + ".tmp"
@@ -1962,12 +2205,27 @@ class LiveEngine:
         net = None
         if self.yb_start is not None and yb_end is not None:
             net = yb_end - self.yb_start
+        day_yb = {"date": time.strftime("%Y-%m-%d"), "start_yb": self.yb_start,
+                  "end_yb": yb_end, "net_yb": net}
+        try:
+            day_yb = self._update_daily_yb(self.yb_start, yb_end, net,
+                                          success, halt_reason)
+            self.log(f"daily yb accum {day_yb.get('date')}: "
+                     f"{day_yb.get('start_yb')}->{day_yb.get('end_yb')} "
+                     f"net={day_yb.get('net_yb')} (this run {self.yb_start}->"
+                     f"{yb_end} net={net})")
+        except Exception as e:
+            self.log(f"daily_yb accum exception: {e}")
         th_ok = sum(1 for r in self.harvest_attempts if r.get("ok"))
         th_delta = sum((r.get("delta") or 0) for r in self.harvest_attempts if r.get("ok"))
         res = {
             "success": bool(success),
             "mode": "live",
             "start_yb": self.yb_start, "end_yb": yb_end, "net_yb": net,
+            "day_start_yb": day_yb.get("start_yb"),
+            "day_end_yb": day_yb.get("end_yb"),
+            "day_net_yb": day_yb.get("net_yb"),
+            "day_yb": day_yb,
             "halt_reason": halt_reason,
             "duration_s": round(self.clock() - self.started, 1),
             "clicks": int(getattr(self.policy, "total_clicks", 0)),
@@ -2115,6 +2373,7 @@ class LiveEngine:
         gray = cv2.cvtColor(can, cv2.COLOR_BGR2GRAY).astype(np.uint8)
         hits = self.scan(gray, can)
         page = self.decide_page(obs, hits)
+        self._update_stage_for_page(page)
         # 2026-12-31 用户指示「OCR 根本不用每帧都跑」：元宝读数改按需触发。
         #   只在「顶栏确实显示元宝」的页面(YB_BAR_PAGES) 且顶栏未被广告/弹窗压暗时读一次；
         #   广告页/弹窗/桃源/福利等页面完全不跑 OCR（广告页单帧省 ~330ms，
@@ -2130,6 +2389,10 @@ class LiveEngine:
                             yb_v, yb_sc = yb_v2, yb_sc2
                     obs.yb = yb_v
                     obs.yb_score = yb_sc
+                    self._record_ocr("元宝识别", [
+                        f"元宝 {yb_v}" if yb_v is not None else "未识别到元宝",
+                        f"置信度 {float(yb_sc or 0.0):.2f}",
+                    ])
             except Exception as e:
                 self.log(f"yb read exception: {e}")
         # 元宝树收获闭环台账：每帧登记走到了哪一环（弹窗/广告/恭喜获得/顶栏实涨）

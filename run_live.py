@@ -10,6 +10,7 @@ LiveEngine.run() -> result JSON + 6-line daily report printed to stdout.
 import argparse
 import json
 import os
+import subprocess
 import sys
 import time
 import traceback
@@ -18,6 +19,34 @@ SYS = r"D:\sanguo_daemon"
 sys.path.insert(0, SYS)
 
 LOG_PATH = os.path.join(SYS, "logs", "live_last.log")
+
+
+def start_monitor_window(status_path, log):
+    """拉起独立只读监控窗（不等待、不影响主循环时序）。"""
+    script = os.path.join(SYS, "tools", "debug", "monitor_gui.py")
+    if not os.path.isfile(script):
+        log(f"monitor window skipped: script missing {script}")
+        return None
+    exe = sys.executable
+    if os.name == "nt":
+        pyw = os.path.join(os.path.dirname(exe), "pythonw.exe")
+        if os.path.isfile(pyw):
+            exe = pyw
+    cmd = [exe, script, "--status-path", status_path, "--auto-start"]
+    kw = {}
+    if os.name == "nt":
+        if exe.lower().endswith("python.exe"):
+            kw["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        kw["close_fds"] = True
+    try:
+        proc = subprocess.Popen(
+            cmd, cwd=SYS, stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **kw)
+        log(f"monitor window started pid={proc.pid}")
+        return proc
+    except Exception as e:
+        log(f"monitor window start failed: {e}")
+        return None
 
 
 def main(argv=None):
@@ -43,6 +72,8 @@ def main(argv=None):
     ap.add_argument("--result-path", default=None)
     ap.add_argument("--status-path", default=None)
     ap.add_argument("--evidence-dir", default=None)
+    ap.add_argument("--no-monitor", action="store_true",
+                    help="不自动拉起监控窗口（默认随主程序启动）")
     args = ap.parse_args(argv)
 
     tag = args.tag or time.strftime("%m%d_%H%M%S")
@@ -182,6 +213,15 @@ def main(argv=None):
     )
     if yb0 is not None:
         engine.yb_start = yb0
+    monitor_proc = None
+    if not args.no_monitor:
+        monitor_proc = start_monitor_window(status_path, log)
+        try:
+            # 监控窗启动可能短暂抢前台；立即把游戏窗切回前台再进主循环
+            win32.set_foreground(hwnd)
+            time.sleep(0.2)
+        except Exception:
+            pass
     try:
         result = engine.run()
     except Exception:
@@ -198,11 +238,13 @@ def main(argv=None):
     ok = "成功" if result.get("success") else "失败"
     yb_s = result.get("start_yb"); yb_e = result.get("end_yb"); net = result.get("net_yb")
     net_s = ("+" if (net is not None and net >= 0) else "") + str(net) if net is not None else "?"
+    day_net = result.get("day_net_yb")
+    day_s = ("+" if (day_net is not None and day_net >= 0) else "") + str(day_net) if day_net is not None else "?"
     th = result.get("tree_harvests") or []
     th_ok = sum(1 for r in th if r.get("ok"))
     lines = [
         f"日期｜{d}｜{ok}",
-        f"元宝｜{yb_s}→{yb_e}，{net_s}",
+        f"元宝｜{yb_s}→{yb_e}，{net_s}，日积累{day_s}",
         f"来源｜驱动{result.get('clicks')}次点击，阶段完成{','.join(result.get('stages_done') or []) or '无'}",
         f"其它｜广告{result.get('ads_seen')}次，弹窗关闭{result.get('popup_dismissed')}次，元宝波动{len(result.get('yb_spend_events') or [])}次，元宝树收获闭环{th_ok}/{len(th)}",
         f"未做｜{result.get('halt_reason') or '无'}",
