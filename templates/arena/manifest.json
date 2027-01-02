@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card_roi": {
+    "x": 0,
+    "y": 770,
+    "w": 27,
+    "h": 68
+  },
+  "cards": [
+    "sha",
+    "shan",
+    "tao",
+    "wuxie",
+    "zhangba",
+    "juedou",
+    "jueying",
+    "wugu",
+    "nanman",
+    "shunshou",
+    "guohe",
+    "qinggang",
+    "leshu",
+    "wuzhong",
+    "liannu",
+    "huosha",
+    "leisha",
+    "jiu",
+    "bingliang",
+    "shandian",
+    "jiedao",
+    "wanjian",
+    "hanbing",
+    "renwang",
+    "bagua",
+    "chitu",
+    "zixing",
+    "zhuque",
+    "qinglong"
+  ],
+  "note": "cropped from tests/recordings keyframes; PNG lossless; 14 extra cards from 0101 evening recordings"
+}

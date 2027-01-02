@@ -33,6 +33,16 @@ GAME_TITLE = "三国杀"
 GAME_CLASS = "Chrome_WidgetWin_1"
 
 
+def clean_label(label):
+    """备注名转成安全的 Windows 目录名片段（空则返回空串）。"""
+    s = str(label or "").strip()
+    for ch in '<>:"/\\|?*':
+        s = s.replace(ch, "")
+    s = "".join(c for c in s if ord(c) >= 32)
+    s = s.strip().strip(".")[:24]
+    return s
+
+
 class MousePoller(threading.Thread):
     """被动轮询全局鼠标左右键按下（GetAsyncKeyState），不安装钩子、不拦截输入。"""
 
@@ -73,6 +83,7 @@ class RecordWorker:
         self.state = {
             "running": False, "frames": 0, "saved": 0, "clicks": 0, "out_dir": "",
             "last_error": "", "status": "空闲", "started": "", "periodic": False,
+            "label": "",
         }
 
     def snapshot(self):
@@ -87,18 +98,24 @@ class RecordWorker:
         except Exception:
             pass
 
-    def start(self, hwnd, interval, fmt, quality, periodic=False):
+    def start(self, hwnd, interval, fmt, quality, periodic=False, label=""):
         if self.thread is not None and self.thread.is_alive():
             return False
         self.stop_ev.clear()
         tag = time.strftime("%m%d_%H%M%S")
-        out_dir = os.path.join(SYS, "tests", "recordings", f"play_{tag}")
+        lab = clean_label(label)
+        dirname = f"play_{tag}" + (f"_{lab}" if lab else "")
+        out_dir = os.path.join(SYS, "tests", "recordings", dirname)
+        n = 2
+        while os.path.exists(out_dir):
+            out_dir = os.path.join(SYS, "tests", "recordings", f"{dirname}_{n}")
+            n += 1
         os.makedirs(out_dir, exist_ok=True)
         self._set(running=True, frames=0, saved=0, clicks=0, out_dir=out_dir,
                   last_error="", status="录制中", periodic=bool(periodic),
-                  started=time.strftime("%Y-%m-%d %H:%M:%S"))
+                  started=time.strftime("%Y-%m-%d %H:%M:%S"), label=lab)
         self.thread = threading.Thread(
-            target=self._run, args=(hwnd, interval, fmt, quality, periodic, out_dir),
+            target=self._run, args=(hwnd, interval, fmt, quality, periodic, out_dir, lab),
             daemon=True)
         self.thread.start()
         return True
@@ -106,7 +123,7 @@ class RecordWorker:
     def stop(self):
         self.stop_ev.set()
 
-    def _run(self, hwnd, interval, fmt, quality, periodic, out_dir):
+    def _run(self, hwnd, interval, fmt, quality, periodic, out_dir, label=""):
         log_path = os.path.join(out_dir, "record.log")
         meta_path = os.path.join(out_dir, "meta.json")
         index_path = os.path.join(out_dir, "index.csv")
@@ -129,13 +146,13 @@ class RecordWorker:
             "title": getattr(info, "title", None),
             "client_size": list(getattr(info, "client_size", []) or []),
             "interval": interval, "format": fmt, "quality": quality,
-            "periodic": bool(periodic),
+            "periodic": bool(periodic), "label": label, "note": label,
             "frames": 0, "saved": 0, "stopped": None, "out_dir": out_dir,
         }
         with open(meta_path, "w", encoding="utf-8") as f:
             json.dump(meta, f, ensure_ascii=False, indent=2)
         log(f"record start hwnd={hex(hwnd)} periodic={periodic} interval={interval} "
-            f"format={fmt} out={out_dir}")
+            f"format={fmt} label={label!r} out={out_dir}")
 
         ext = ".jpg" if fmt == "jpg" else ".png"
         enc_params = [int(cv2.IMWRITE_JPEG_QUALITY), int(quality)] if fmt == "jpg" \
@@ -317,7 +334,7 @@ class App:
     def __init__(self, root):
         self.root = root
         root.title("录制控制")
-        root.geometry("380x390+40+40")
+        root.geometry("380x430+40+40")
         root.attributes("-topmost", True)
         root.protocol("WM_DELETE_WINDOW", self.on_close)
 
@@ -342,6 +359,12 @@ class App:
 
         self.lbl_info = ttk.Label(frm, text="句柄: -", wraplength=360, justify="left")
         self.lbl_info.pack(fill="x", pady=(2, 6))
+
+        row_name = ttk.Frame(frm); row_name.pack(fill="x", pady=(0, 4))
+        ttk.Label(row_name, text="备注名").pack(side="left")
+        self.var_label = tk.StringVar(value="")
+        self.entry_label = ttk.Entry(row_name, textvariable=self.var_label)
+        self.entry_label.pack(side="left", fill="x", expand=True, padx=(4, 0))
 
         row2 = ttk.Frame(frm); row2.pack(fill="x")
         ttk.Label(row2, text="频率(秒/帧)").pack(side="left")
@@ -454,11 +477,13 @@ class App:
         except Exception:
             q = 90
         periodic = bool(self.var_periodic.get())
-        if self.worker.start(hwnd, interval, fmt, q, periodic=periodic):
+        label = self.var_label.get().strip()
+        if self.worker.start(hwnd, interval, fmt, q, periodic=periodic, label=label):
             self.btn_start.config(state="disabled")
             self.btn_stop.config(state="normal")
             self.combo.config(state="disabled")
             self.chk_periodic.config(state="disabled")
+            self.entry_label.config(state="disabled")
             self.refresh_status()
 
     def on_open(self):
@@ -497,6 +522,7 @@ class App:
             self.btn_stop.config(state="disabled")
             self.combo.config(state="readonly")
             self.chk_periodic.config(state="normal")
+            self.entry_label.config(state="normal")
         mode = "按频率" if st.get("periodic") else "仅点击帧"
         text = (f"状态: {st.get('status')} | 模式: {mode} | 已录 {st.get('frames', 0)} 帧 / "
                 f"保存 {st.get('saved', 0)} 帧 | 点击 {st.get('clicks', 0)} 次")
